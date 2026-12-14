@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-clair.clair",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Marketing & Content", "Sales"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://clair.im/docs/authentication"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/clair-im/n8n-nodes-clair#readme"
+			}
+		]
+	}
+}

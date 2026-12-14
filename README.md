@@ -1,0 +1,123 @@
+# n8n-nodes-clair
+
+The [Clair API](https://clair.im) in n8n: live web data from search engines,
+maps, marketplaces, job boards, news sites, social networks and AI answer
+engines, every source in the same response shape, with one API key.
+
+Use it to pull Google results, Maps leads, Amazon products and reviews,
+LinkedIn profiles and jobs, YouTube transcripts, news articles or any web page
+into a workflow, or give it to an AI Agent as a tool.
+
+[Installation](#installation) ·
+[Credentials](#credentials) ·
+[Operations](#operations) ·
+[Usage](#usage) ·
+[Compatibility](#compatibility) ·
+[Resources](#resources)
+
+## Installation
+
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/)
+in the n8n community nodes documentation, and install `n8n-nodes-clair`.
+
+## Credentials
+
+1. Sign in at [clair.im](https://clair.im/sign-in). New accounts get $1 of
+   free credit, once, no card.
+2. Create an API key on the [dashboard](https://clair.im/dashboard).
+3. In n8n, add a **Clair API** credential and paste the key. n8n checks it
+   against your account when you save.
+
+Calls are billed per item returned, from your prepaid balance. An empty result
+or an error costs nothing. Prices are on each API's page at
+[clair.im/apis](https://clair.im/apis).
+
+## Operations
+
+Pick a **Resource** (the source), then an **Operation**. Required inputs show
+on the node; the rest are under **Additional Fields**.
+
+<!-- operations:start -->
+
+- **Amazon**: Get Best Sellers, Get Categories, Get Offers, Get Product, Get Reviews, Get Seller, Look Up by GTIN, Search Products
+- **Associated Press**: Get Article, Get Headlines
+- **Bloomberg**: Get Article, Get Headlines
+- **ChatGPT**: Ask
+- **Crunchbase**: Get Organization, Get Person, Search
+- **Facebook**: Get Ads, Get Comments, Get Page, Get Post, Get Posts, Get Reels
+- **Glassdoor**: Get Company, Get Job, Get Salaries, Search Companies, Search Jobs
+- **Google Ads Transparency**: Get Ads, Get Advertisers
+- **Google AI Mode**: Ask
+- **Google AI Overview**: Get AI Overview
+- **Google Maps**: Get Leads, Get Place, Search Area, Search Places
+- **Google News**: Get Articles
+- **Google Search**: Search
+- **Google Shopping**: Get Product, Search Products
+- **Google Trends**: Get Trends
+- **Indeed**: Get Company, Get Company Reviews, Get Job, Search Companies, Search Jobs
+- **Instagram**: Get Account Posts, Get Account Reels, Get Comments, Get Contact Details, Get Hashtag Posts, Get Post, Get Profile, Get Tagged Posts, Search Reels
+- **LinkedIn**: Get Company, Get Company Posts, Get Job, Get Profile, Search Jobs, Search Posts
+- **Reddit**: Get Comments, Get Post, Get Subreddit Posts, Search
+- **Reuters**: Get Article, Get Headlines
+- **TikTok**: Get Comments, Get Hashtag Videos, Get Profile, Get Profile Videos, Get Video, Search
+- **Trustpilot**: Get Category Rankings, Get Reviews, Search Businesses
+- **Web Scraper**: Scrape Page
+- **Website Contacts**: Get
+- **X (Twitter)**: Get Account Posts, Get Followers, Get Following, Get Post, Get Profile, Get Replies, Search Accounts, Search Posts
+- **YouTube**: Get Channel Videos, Get Comments, Get Transcript, Get Video, Search
+<!-- operations:end -->
+
+## Usage
+
+**Lists.** Operations that return a list output one n8n item per result. Turn
+off **Split Results Into Items** to get the whole response instead, with
+`next_cursor`. To fetch the next page, pass that value as **Cursor** under
+Additional Fields, with the same other inputs.
+
+**AI Agent.** Add Clair as a tool of an AI Agent node, choose the resource and
+operation, and let the model fill in the inputs (for example with
+`{{ $fromAI('q') }}`). For an agent that should choose among every source
+itself, connect Clair's MCP server instead with the MCP Client Tool node:
+see [Connect Claude or ChatGPT](https://clair.im/docs/mcp).
+
+**Errors.** An error response carries an `error` code and a `detail` saying what to
+change. Errors are not billed, so retrying with **Retry On Fail** is safe.
+
+### Example: leads from Google Maps into a sheet
+
+1. **Clair** · Google Maps · Get Leads · Query `dentists`, Location
+   `Austin, TX`
+2. **Google Sheets** · Append Row, mapping `title`, `phone`, `website` and
+   `emails` from each item.
+
+### Example: watch competitors' reviews
+
+1. **Schedule Trigger** · every morning
+2. **Clair** · Trustpilot · Get Reviews · Domain `example.com`, Sort
+   `Recency`
+3. **Filter** · `rating` is 2 or less
+4. **Slack** · post each review to a channel
+
+## Compatibility
+
+Built with `@n8n/node-cli` 1.5.6 against n8n 2.x. The node only sends GET requests with query parameters, so it uses no recent node APIs.
+
+## Resources
+
+- [Clair API documentation](https://clair.im/docs)
+- [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
+
+## Development
+
+The resources and operations in `nodes/Clair/resources` are generated from
+`catalog.json`, the Clair API's own list of endpoints and their input schemas.
+Do not edit them by hand.
+
+```sh
+npm install
+npm run generate   # rewrite nodes/Clair/resources and the Operations list above
+npm run lint
+npm run dev        # n8n with this node at http://localhost:5678 (needs Docker)
+```
+
+CI fails when the generated files are out of date with `catalog.json`.

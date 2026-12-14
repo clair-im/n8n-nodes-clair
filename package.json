@@ -1,0 +1,60 @@
+{
+	"name": "n8n-nodes-clair",
+	"version": "0.1.0",
+	"description": "Live web data in n8n: Google Search, Maps, Amazon, LinkedIn, YouTube, news, jobs, reviews and any web page, from the Clair API.",
+	"license": "MIT",
+	"homepage": "https://clair.im",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"clair",
+		"web scraping",
+		"google search",
+		"google maps",
+		"serp",
+		"leads",
+		"web data"
+	],
+	"author": {
+		"name": "Clair",
+		"email": "hello@clair.im",
+		"url": "https://clair.im"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/clair-im/n8n-nodes-clair.git"
+	},
+	"scripts": {
+		"generate": "node scripts/generate.mjs && prettier --write nodes/Clair/resources README.md",
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/ClairApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Clair/Clair.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
