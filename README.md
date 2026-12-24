@@ -106,7 +106,7 @@ change. Errors are not billed, so retrying with **Retry On Fail** is safe.
 
 ## Compatibility
 
-Built with `@n8n/node-cli` 1.5.6 against n8n 2.x. The node only sends GET requests with query parameters, so it uses no recent node APIs.
+Tested on n8n 3.7.6. The node only sends GET requests with query parameters, so it uses no recent node APIs.
 
 ## Resources
 
