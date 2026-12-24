@@ -20,6 +20,10 @@ into a workflow, or give it to an AI Agent as a tool.
 Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/)
 in the n8n community nodes documentation, and install `n8n-nodes-clair`.
 
+On n8n 3 or later, first set the environment variable
+`N8N_UNVERIFIED_PACKAGES_ENABLED=true` and restart n8n. Without it, n8n offers
+only the community nodes it has verified, and this one is not verified yet.
+
 ## Credentials
 
 1. Sign in at [clair.im](https://clair.im/sign-in). New accounts get $1 of
