@@ -54,7 +54,7 @@ export const linkedinDescription: INodeProperties[] = [
 				value: 'getJob',
 				action: 'Get job',
 				description:
-					'One LinkedIn job posting in full: description, salary, applicants, and apply link',
+					'One LinkedIn job posting: full description, company, seniority, employment type, and applicants',
 				routing: {
 					request: {
 						method: 'GET',
@@ -66,7 +66,7 @@ export const linkedinDescription: INodeProperties[] = [
 				name: 'Get Profile',
 				value: 'getProfile',
 				action: 'Get profile',
-				description: "A person's LinkedIn profile, with experience, education, and skills",
+				description: "A person's LinkedIn profile, with headline, experience, and education",
 				routing: {
 					request: {
 						method: 'GET',
@@ -179,7 +179,7 @@ export const linkedinDescription: INodeProperties[] = [
 				operation: ['getJob'],
 			},
 		},
-		description: 'A job ID such as <code>4498559794</code>, from Job Search, or a LinkedIn job URL',
+		description: 'A job ID such as <code>4476882191</code>, from Job Search, or a LinkedIn job URL',
 		routing: {
 			send: {
 				type: 'query',

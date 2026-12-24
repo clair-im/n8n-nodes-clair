@@ -194,7 +194,7 @@ export const googleMapsDescription: INodeProperties[] = [
 				},
 				default: 1,
 				description:
-					'How many places to load, 1 to 120, and the most returned. Past 20 the list is scrolled until it holds that many or Google ends it, which takes up to 45 s. Default: one scroll, usually 20 to 70.',
+					'How many places to load, 1 to 120, and the most returned. Fewer come back when Google ends the list sooner. Default 20.',
 				routing: {
 					send: {
 						type: 'query',

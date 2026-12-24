@@ -5,8 +5,7 @@ import type { INodeProperties } from 'n8n-workflow';
 import { amazonDescription } from './amazon';
 import { apDescription } from './ap';
 import { bloombergDescription } from './bloomberg';
-import { chatgptDescription } from './chatgpt';
-import { crunchbaseDescription } from './crunchbase';
+import { domainDescription } from './domain';
 import { facebookDescription } from './facebook';
 import { glassdoorDescription } from './glassdoor';
 import { googleAdsDescription } from './googleAds';
@@ -15,13 +14,15 @@ import { googleAiOverviewDescription } from './googleAiOverview';
 import { googleMapsDescription } from './googleMaps';
 import { googleNewsDescription } from './googleNews';
 import { googleSearchDescription } from './googleSearch';
-import { googleShoppingDescription } from './googleShopping';
 import { googleTrendsDescription } from './googleTrends';
 import { indeedDescription } from './indeed';
 import { instagramDescription } from './instagram';
 import { linkedinDescription } from './linkedin';
+import { metaAdsDescription } from './metaAds';
 import { redditDescription } from './reddit';
 import { reutersDescription } from './reuters';
+import { screenshotDescription } from './screenshot';
+import { mapDescription } from './map';
 import { tiktokDescription } from './tiktok';
 import { trustpilotDescription } from './trustpilot';
 import { scrapeDescription } from './scrape';
@@ -48,12 +49,8 @@ export const resourceProperty: INodeProperties = {
 			value: 'bloomberg',
 		},
 		{
-			name: 'ChatGPT',
-			value: 'chatgpt',
-		},
-		{
-			name: 'Crunchbase',
-			value: 'crunchbase',
+			name: 'Domain Intelligence',
+			value: 'domain',
 		},
 		{
 			name: 'Facebook',
@@ -88,10 +85,6 @@ export const resourceProperty: INodeProperties = {
 			value: 'googleSearch',
 		},
 		{
-			name: 'Google Shopping',
-			value: 'googleShopping',
-		},
-		{
 			name: 'Google Trends',
 			value: 'googleTrends',
 		},
@@ -108,12 +101,24 @@ export const resourceProperty: INodeProperties = {
 			value: 'linkedin',
 		},
 		{
+			name: 'Meta Ad Library',
+			value: 'metaAds',
+		},
+		{
 			name: 'Reddit',
 			value: 'reddit',
 		},
 		{
 			name: 'Reuters',
 			value: 'reuters',
+		},
+		{
+			name: 'Screenshot',
+			value: 'screenshot',
+		},
+		{
+			name: 'Site Map',
+			value: 'map',
 		},
 		{
 			name: 'TikTok',
@@ -147,8 +152,7 @@ export const resourceProperties: INodeProperties[] = [
 	...amazonDescription,
 	...apDescription,
 	...bloombergDescription,
-	...chatgptDescription,
-	...crunchbaseDescription,
+	...domainDescription,
 	...facebookDescription,
 	...glassdoorDescription,
 	...googleAdsDescription,
@@ -157,13 +161,15 @@ export const resourceProperties: INodeProperties[] = [
 	...googleMapsDescription,
 	...googleNewsDescription,
 	...googleSearchDescription,
-	...googleShoppingDescription,
 	...googleTrendsDescription,
 	...indeedDescription,
 	...instagramDescription,
 	...linkedinDescription,
+	...metaAdsDescription,
 	...redditDescription,
 	...reutersDescription,
+	...screenshotDescription,
+	...mapDescription,
 	...tiktokDescription,
 	...trustpilotDescription,
 	...scrapeDescription,

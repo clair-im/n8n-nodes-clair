@@ -18,7 +18,7 @@ export const scrapeDescription: INodeProperties[] = [
 				name: 'Scrape Page',
 				value: 'scrapePage',
 				action: 'Scrape page',
-				description: 'Any public page as HTML, rendered on request',
+				description: 'Any public page as HTML, markdown or text, rendered on request',
 				routing: {
 					request: {
 						method: 'GET',
@@ -64,6 +64,94 @@ export const scrapeDescription: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Actions',
+				name: 'actions',
+				type: 'string',
+				default: '',
+				description:
+					'Steps to do on the page before it is read: a JSON list of up to 20, URL-encoded, such as <code>[{"type":"click","selector":"#load-more"}]</code>. Types: <code>click</code> {selector}, <code>fill</code> {selector, value}, <code>select</code> {selector, value}, <code>press</code> {key: Enter, Tab, Escape, an arrow, PageUp, PageDown, Home or End}, <code>scroll</code> {to: bottom or top, or selector}, <code>wait</code> {ms}, <code>wait_for</code> {selector}. After each step the page gets time to answer. Password fields are never filled. Loads the page in a browser, at the render rate.',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'actions',
+					},
+				},
+			},
+			{
+				displayName: 'Country',
+				name: 'country',
+				type: 'string',
+				default: '',
+				description:
+					'Load the page from an IP in this country, a two-letter code such as <code>de</code>. Same price. Left out, the page is loaded from the United States.',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'country',
+					},
+				},
+			},
+			{
+				displayName: 'Format',
+				name: 'format',
+				type: 'options',
+				options: [
+					{
+						name: 'Html',
+						value: 'html',
+					},
+					{
+						name: 'Markdown',
+						value: 'markdown',
+					},
+					{
+						name: 'Text',
+						value: 'text',
+					},
+				],
+				default: 'html',
+				description:
+					'<code>html</code> (default) for the whole page, <code>markdown</code> for its main content as markdown, or <code>text</code> for its main content as plain text. Markdown and text leave out scripts, styles, menus, headers and footers, and make links absolute. Same price for each.',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'format',
+					},
+				},
+			},
+			{
+				displayName: 'Include Links',
+				name: 'includeLinks',
+				type: 'boolean',
+				default: false,
+				description:
+					'Whether to also return <code>page.links[]</code>, the deduplicated absolute HTTP(S) links found on the page (up to 500)',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'include_links',
+					},
+				},
+			},
+			{
+				displayName: 'Max Chars',
+				name: 'maxChars',
+				type: 'number',
+				typeOptions: {
+					minValue: 200,
+					maxValue: 500000,
+				},
+				default: 200,
+				description:
+					'Cap the returned content length (<code>200</code> to <code>500000</code> characters) at a paragraph or word boundary so AI agents stay inside their context budget. Sets <code>page.truncated: true</code> when shortened.',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'max_chars',
+					},
+				},
+			},
+			{
 				displayName: 'Render',
 				name: 'render',
 				type: 'boolean',
@@ -74,6 +162,52 @@ export const scrapeDescription: INodeProperties[] = [
 					send: {
 						type: 'query',
 						property: 'render',
+					},
+				},
+			},
+			{
+				displayName: 'Session',
+				name: 'session',
+				type: 'string',
+				default: '',
+				description:
+					'A name of your choosing, such as <code>cart-1</code> (up to 64 letters, digits, <code>-</code> and <code>_</code>). Calls with the same name load their pages as one visitor: the same IP, with the cookies the sites set so far, with or without a browser. Kept for 10 minutes after its last page. Its country is set by its first call.',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'session',
+					},
+				},
+			},
+			{
+				displayName: 'Wait For',
+				name: 'waitFor',
+				type: 'string',
+				default: '',
+				description:
+					'Read the page once an element is on it, given as a CSS selector such as <code>#results</code>; waits up to 10 seconds. Loads the page in a browser, at the render rate.',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'wait_for',
+					},
+				},
+			},
+			{
+				displayName: 'Wait Ms',
+				name: 'waitMs',
+				type: 'number',
+				typeOptions: {
+					minValue: 100,
+					maxValue: 10000,
+				},
+				default: 100,
+				description:
+					'Wait this long before the page is read, <code>100</code> to <code>10000</code> milliseconds. Loads the page in a browser, at the render rate.',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'wait_ms',
 					},
 				},
 			},

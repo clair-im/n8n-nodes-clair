@@ -215,7 +215,7 @@ export const tiktokDescription: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Only posts published at or after this date (<code>2026-11-01</code>, from midnight UTC) or time (<code>2026-11-01T09:00:00Z</code>). Pinned posts older than it are dropped too. A call costs the same with it.',
+					'Only posts published at or after this date (<code>2026-11-01</code>, from midnight UTC) or time (<code>2026-11-01T09:00:00Z</code>). The more recent it is, the faster the answer. A call costs the same with it.',
 				routing: {
 					send: {
 						type: 'query',

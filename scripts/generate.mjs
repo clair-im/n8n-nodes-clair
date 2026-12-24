@@ -4,7 +4,8 @@
 //
 //   npm run generate
 //
-// Refresh catalog.json from the Clair worker (`npm run mcp:export`) when an
+// Refresh catalog.json from the Clair monorepo (`pnpm run mcp:export` in its
+// tools folder) when an
 // endpoint or a parameter changes, then run this and commit both.
 
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -39,6 +40,9 @@ const LABELS = {
 const OPERATION_NAMES = {
 	'/v1/amazon/lookup': 'Look Up by GTIN',
 	'/v1/contacts': 'Get',
+	'/v1/domain': 'Get Profile',
+	'/v1/map': 'Get URLs',
+	'/v1/screenshot': 'Capture Page',
 	'/v1/google-maps/area': 'Search Area',
 	'/v1/youtube/search': 'Search',
 	'/v1/tiktok/search': 'Search',
@@ -51,15 +55,12 @@ const OPERATION_NAMES = {
 	'/v1/glassdoor/companies': 'Search Companies',
 	'/v1/indeed/companies': 'Search Companies',
 	'/v1/trustpilot/search': 'Search Businesses',
-	'/v1/crunchbase/search': 'Search',
 	'/v1/google-search': 'Search',
 	'/v1/google-trends': 'Get Trends',
-	'/v1/chatgpt': 'Ask',
 	'/v1/google-ai-mode': 'Ask',
 	'/v1/google-ai-overview': 'Get AI Overview',
 	'/v1/scrape': 'Scrape Page',
 	'/v1/amazon/search': 'Search Products',
-	'/v1/google-shopping': 'Search Products',
 	'/v1/google-maps/search': 'Search Places',
 	'/v1/glassdoor/jobs': 'Search Jobs',
 	'/v1/indeed/jobs': 'Search Jobs',
@@ -68,8 +69,6 @@ const OPERATION_NAMES = {
 	'/v1/ap/article': 'Get Article',
 	'/v1/bloomberg/article': 'Get Article',
 	'/v1/reuters/article': 'Get Article',
-	'/v1/crunchbase/organization': 'Get Organization',
-	'/v1/crunchbase/person': 'Get Person',
 	'/v1/facebook/page': 'Get Page',
 	'/v1/facebook/post': 'Get Post',
 	'/v1/glassdoor/company': 'Get Company',
@@ -91,7 +90,6 @@ const OPERATION_NAMES = {
 	'/v1/linkedin/job': 'Get Job',
 	'/v1/google-maps/place': 'Get Place',
 	'/v1/amazon/product': 'Get Product',
-	'/v1/google-shopping/product': 'Get Product',
 };
 
 /**
@@ -102,14 +100,13 @@ const OPERATION_NAMES = {
 const ACTIONS = {
 	'/v1/amazon/lookup': 'Look up a product by barcode',
 	'/v1/contacts': 'Get website contacts',
-	'/v1/chatgpt': 'Ask a question',
+	'/v1/map': 'Get the pages of a site',
 	'/v1/google-ai-mode': 'Ask a question',
 	'/v1/google-ai-overview': 'Get the overview for a search',
 	'/v1/google-search': 'Search the web',
 	'/v1/youtube/search': 'Search videos',
 	'/v1/tiktok/search': 'Search videos',
 	'/v1/reddit/search': 'Search posts',
-	'/v1/crunchbase/search': 'Search organizations and people',
 };
 
 const actionFor = (path, name) => ACTIONS[path] ?? name.charAt(0) + name.slice(1).toLowerCase();

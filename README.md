@@ -28,9 +28,10 @@ in the n8n community nodes documentation, and install `n8n-nodes-clair`.
 3. In n8n, add a **Clair API** credential and paste the key. n8n checks it
    against your account when you save.
 
-Calls are billed per item returned, from your prepaid balance. An empty result
-or an error costs nothing. Prices are on each API's page at
-[clair.im/apis](https://clair.im/apis).
+Each successful call is billed once from your prepaid balance, however many
+results it returns; a Google Maps area search is billed per map tile it
+searches. Errors are free. Prices are on the
+[pricing page](https://clair.im/pricing).
 
 ## Operations
 
@@ -42,9 +43,8 @@ on the node; the rest are under **Additional Fields**.
 - **Amazon**: Get Best Sellers, Get Categories, Get Offers, Get Product, Get Reviews, Get Seller, Look Up by GTIN, Search Products
 - **Associated Press**: Get Article, Get Headlines
 - **Bloomberg**: Get Article, Get Headlines
-- **ChatGPT**: Ask
-- **Crunchbase**: Get Organization, Get Person, Search
-- **Facebook**: Get Ads, Get Comments, Get Page, Get Post, Get Posts, Get Reels
+- **Domain Intelligence**: Get Profile
+- **Facebook**: Get Comments, Get Page, Get Post, Get Posts, Get Reels
 - **Glassdoor**: Get Company, Get Job, Get Salaries, Search Companies, Search Jobs
 - **Google Ads Transparency**: Get Ads, Get Advertisers
 - **Google AI Mode**: Ask
@@ -52,13 +52,15 @@ on the node; the rest are under **Additional Fields**.
 - **Google Maps**: Get Leads, Get Place, Search Area, Search Places
 - **Google News**: Get Articles
 - **Google Search**: Search
-- **Google Shopping**: Get Product, Search Products
 - **Google Trends**: Get Trends
 - **Indeed**: Get Company, Get Company Reviews, Get Job, Search Companies, Search Jobs
 - **Instagram**: Get Account Posts, Get Account Reels, Get Comments, Get Contact Details, Get Hashtag Posts, Get Post, Get Profile, Get Tagged Posts, Search Reels
 - **LinkedIn**: Get Company, Get Company Posts, Get Job, Get Profile, Search Jobs, Search Posts
+- **Meta Ad Library**: Get Ads
 - **Reddit**: Get Comments, Get Post, Get Subreddit Posts, Search
 - **Reuters**: Get Article, Get Headlines
+- **Screenshot**: Capture Page
+- **Site Map**: Get URLs
 - **TikTok**: Get Comments, Get Hashtag Videos, Get Profile, Get Profile Videos, Get Video, Search
 - **Trustpilot**: Get Category Rankings, Get Reviews, Search Businesses
 - **Web Scraper**: Scrape Page
@@ -78,7 +80,11 @@ Additional Fields, with the same other inputs.
 operation, and let the model fill in the inputs (for example with
 `{{ $fromAI('q') }}`). For an agent that should choose among every source
 itself, connect Clair's MCP server instead with the MCP Client Tool node:
-see [Connect Claude or ChatGPT](https://clair.im/docs/mcp).
+see [the n8n guide](https://clair.im/docs/n8n).
+
+**Screenshots.** Screenshot returns the image or PDF as base64 in
+`capture.data_base64`. Add a **Convert to File** node (Move Base64 String to
+File) to save or send it.
 
 **Errors.** An error response carries an `error` code and a `detail` saying what to
 change. Errors are not billed, so retrying with **Retry On Fail** is safe.

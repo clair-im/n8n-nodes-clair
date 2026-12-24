@@ -22,6 +22,7 @@ export class Clair implements INodeType {
 			baseURL: 'https://api.clair.im',
 			headers: {
 				Accept: 'application/json',
+				'User-Agent': 'n8n-nodes-clair',
 			},
 		},
 		properties: [resourceProperty, ...resourceProperties],
