@@ -4,6 +4,9 @@
 	"description": "Live web data in n8n: Google Search, Maps, Amazon, LinkedIn, YouTube, news, jobs, reviews and any web page, from the Clair API.",
 	"license": "MIT",
 	"homepage": "https://clair.im",
+	"bugs": {
+		"url": "https://github.com/clair-im/n8n-nodes-clair/issues"
+	},
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n",
@@ -35,7 +38,8 @@
 		"prepublishOnly": "n8n-node prerelease"
 	},
 	"files": [
-		"dist"
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
 	],
 	"n8n": {
 		"n8nNodesApiVersion": 1,
