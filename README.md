@@ -49,22 +49,22 @@ on the node; the rest are under **Additional Fields**.
 - **Google Ads Transparency**: Get Ads, Get Advertisers
 - **Google AI Mode**: Ask
 - **Google AI Overview**: Get AI Overview
-- **Google Maps**: Get Leads, Get Place, Search Area, Search Places
-- **Google News**: Get Articles
+- **Google Maps Place**: Get Leads, Get Place, Search Area, Search Places
+- **Google News Article**: Get Articles
 - **Google Search**: Search
-- **Google Trends**: Get Trends
+- **Google Trends Data**: Get Trends
 - **Indeed**: Get Company, Get Company Reviews, Get Job, Search Companies, Search Jobs
 - **Instagram**: Get Account Posts, Get Account Reels, Get Comments, Get Contact Details, Get Hashtag Posts, Get Post, Get Profile, Get Tagged Posts, Search Reels
 - **LinkedIn**: Get Company, Get Company Posts, Get Job, Get Profile, Search Jobs, Search Posts
 - **Meta Ad Library**: Get Ads
 - **Reddit**: Get Comments, Get Post, Get Subreddit Posts, Search
-- **Reuters**: Get Article, Get Headlines
+- **Reuters Article**: Get Article, Get Headlines
 - **Screenshot**: Capture Page
 - **Site Map**: Get URLs
 - **TikTok**: Get Comments, Get Hashtag Videos, Get Profile, Get Profile Videos, Get Video, Search
 - **Trustpilot**: Get Category Rankings, Get Reviews, Search Businesses
 - **Web Scraper**: Scrape Page
-- **Website Contacts**: Get
+- **Website Contact**: Get
 - **X (Twitter)**: Get Account Posts, Get Followers, Get Following, Get Post, Get Profile, Get Replies, Search Accounts, Search Posts
 - **YouTube**: Get Channel Videos, Get Comments, Get Transcript, Get Video, Search
 <!-- operations:end -->
@@ -91,7 +91,7 @@ change. Errors are not billed, so retrying with **Retry On Fail** is safe.
 
 ### Example: leads from Google Maps into a sheet
 
-1. **Clair** · Google Maps · Get Leads · Query `dentists`, Location
+1. **Clair** · Google Maps Place · Get Leads · Query `dentists`, Location
    `Austin, TX`
 2. **Google Sheets** · Append Row, mapping `title`, `phone`, `website` and
    `emails` from each item.

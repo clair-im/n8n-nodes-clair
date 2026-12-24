@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-clair",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Live web data in n8n: Google Search, Maps, Amazon, LinkedIn, YouTube, news, jobs, reviews and any web page, from the Clair API.",
 	"license": "MIT",
 	"homepage": "https://clair.im",

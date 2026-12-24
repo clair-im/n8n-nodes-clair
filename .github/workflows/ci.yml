@@ -33,5 +33,10 @@ jobs:
       - name: Run lint
         run: 'npm run lint'
 
+      # Stricter than the lint: it ignores eslint-disable comments, and n8n runs
+      # it on every package submitted for verification.
+      - name: Run n8n's package scan
+        run: 'npx --yes @n8n/scan-community-package@1.9.0 ./'
+
       - name: Run build
         run: 'npm run build'

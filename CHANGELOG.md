@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Passes n8n's package scan. Five sources have singular names: Google Maps
+  Place, Google News Article, Google Trends Data, Reuters Article and Website
+  Contact. Google News's token fields are named as the public IDs they are.
+- No change to what the node sends to the API.
+
 ## 0.1.0
 
 - First release: a Clair node with 87 operations across 27 sources (search
