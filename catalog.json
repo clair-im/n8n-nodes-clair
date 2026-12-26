@@ -562,7 +562,7 @@
     "api": "google-search",
     "path": "/v1/google-search",
     "title": "Google Search: Search Results",
-    "description": "Google results page: organic hits, knowledge graph, People also ask, local pack, videos, and related searches.\n\nUse to search Google: organic results, People also ask, knowledge graph, local pack and related searches, by country and language, with date filters. For Google's AI answer to the query, use google_ai_overview or google_ai_mode; for news, google_news.\n\nOne Google results page per request. Organic hits come with real destination URLs, source, date, and sitelinks. Page size is 10 organic results. next_cursor, sent back as cursor, opens the next 10 hits; page opens one directly (page 10 is start=90).\n\nq is required. language is the interface language; country sets where the search is made from (default us).\n\npage is 1 to 10, default 1. Each page is one request.\n\nReturns results[]: position, title, url, source, displayed_url, date, snippet, duration, sitelinks. Also knowledge_graph (title, type, description, facts), ai_overview (text, sources) when Google's page carries one, people_also_ask[], related_searches[], local_results[] (name, rating, reviews_count, price, type, address), and videos[] (title, url, platform, channel, date, duration). Sections Google does not show are null or empty. next_cursor opens the next page.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 6–21 s, 60 s limit.",
+    "description": "Google results page: organic hits, knowledge graph, People also ask, local pack, videos, and related searches.\n\nUse to search Google: organic results, People also ask, knowledge graph, local pack and related searches, by country and language, with date filters. For Google's AI answer to the query, use google_ai_overview or google_ai_mode; for news, google_news.\n\nOne Google results page per request. Organic hits come with their address, source, date, and sitelinks. Page size is 10 organic results. next_cursor, sent back as cursor, opens the next 10 hits; page opens one directly. A search goes 3 pages deep, where Google stops showing results to visitors.\n\nq is required. language is the interface language; country sets where the search is made from (default us).\n\npage is 1 to 3, default 1. Each page is one request.\n\nReturns results[]: position, title, url, source, displayed_url, date, snippet, duration, sitelinks. Also knowledge_graph (title, type, description, facts), ai_overview (text, sources) when Google's page carries one, people_also_ask[], related_searches[], local_results[] (name, rating, reviews_count, price, type, address), and videos[] (title, url, platform, channel, date, duration). Sections Google does not show are null or empty. next_cursor opens the next page.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 6–25 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -608,8 +608,8 @@
         "page": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 10,
-          "description": "Page to open, 1 to 10. Default 1. Send `page` or `cursor`, not both."
+          "maximum": 3,
+          "description": "Page to open, 1 to 3. Default 1. Send `page` or `cursor`, not both."
         },
         "cursor": {
           "type": "string",
@@ -1249,7 +1249,7 @@
     "api": "tiktok",
     "path": "/v1/tiktok/search",
     "title": "TikTok: Search",
-    "description": "TikTok videos that match a keyword, with views, likes, and their authors.\n\nUse to find TikTok videos about a keyword or topic.\n\nOne page of 20 to 30 videos matching q, by relevance, most liked, or newest. Each video is shaped as a Video result: its description, counts, cover, sound, and author. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, video_id, url, type (video or photo), description, published_at, duration_ms, cover, images[], hashtags[], mentions[], language, country, is_ad, ai_generated, views_count, likes_count, comments_count, shares_count, saves_count, reposts_count, author {user_id, username, nickname, verified, avatar, url, followers_count, likes_count, videos_count}, music {music_id, title, author, original, duration_ms}\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 60 s limit.",
+    "description": "TikTok videos that match a keyword, with views, likes, and their authors.\n\nUse to find TikTok videos about a keyword or topic.\n\nOne page of up to 20 videos matching q, by relevance, most liked, or newest. Each video is shaped as a Video result: its description, counts as they are now, cover, sound, and author. The videos are ones search engines have indexed, so very new ones can be missing, and a search ends after about 100. sort orders the videos found, likes within each page. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, video_id, url, type (video or photo), description, published_at, duration_ms, cover, images[], hashtags[], mentions[], language, country, is_ad, ai_generated, views_count, likes_count, comments_count, shares_count, saves_count, reposts_count, author {user_id, username, nickname, verified, avatar, url, followers_count, likes_count, videos_count}, music {music_id, title, author, original, duration_ms}\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 4–10 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1267,7 +1267,7 @@
             "likes",
             "date"
           ],
-          "description": "`relevance`, `likes`, or `date`. Default relevance."
+          "description": "`relevance`, `likes` (within each page), or `date`. Default relevance."
         },
         "cursor": {
           "type": "string",
@@ -1340,7 +1340,7 @@
     "api": "instagram",
     "path": "/v1/instagram/profile",
     "title": "Instagram: Profiles",
-    "description": "One public Instagram account, personal, creator, or business.\n\nUse for one Instagram account's followers, bio, category and links, by username or link. For its posts, use instagram_posts or instagram_reels; for its emails and phones, instagram_contact.\n\nusername takes a name, @name, or an instagram.com profile link. Follower and following counts are exact; the post count is as Instagram shows it, exact below 10,000 and rounded above (32K). An account that is gone or never existed returns 404.\n\nReturns profile: user_id, username, full_name, url, bio, links[] {title, url}, avatar, verified, private, followers_count, following_count, posts_count, highlights[] {highlight_id, title, cover}, latest_posts[] {shortcode, url, type, caption, alt_text, cover, author_username}.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 40 s limit.",
+    "description": "One public Instagram account, personal, creator, or business.\n\nUse for one Instagram account's followers, bio, category and links, by username or link. For its posts, use instagram_posts or instagram_reels.\n\nusername takes a name, @name, or an instagram.com profile link. Follower and following counts are exact; the post count is as Instagram shows it, exact below 10,000 and rounded above (32K). An account that is gone or never existed returns 404.\n\nReturns profile: user_id, username, full_name, url, bio, links[] {title, url}, avatar, verified, private, followers_count, following_count, posts_count, highlights[] {highlight_id, title, cover}, latest_posts[] {shortcode, url, type, caption, alt_text, cover, author_username}.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 40 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1386,7 +1386,7 @@
     "api": "instagram",
     "path": "/v1/instagram/posts",
     "title": "Instagram: Account Posts",
-    "description": "An account's newest twelve posts, each with its likes, comments, date, and media.\n\nUse for an Instagram account's newest twelve posts with their likes and comments, by username.\n\nusername takes a name, @name, or an instagram.com profile link. Each post comes back as Post returns it: likes, comment count, caption, date, every photo and video, coauthors, tagged accounts, and its newest comments. Instagram's account page lists no more than the newest twelve posts, pinned posts first, so there is no next page. A post that fails to load is left out and not billed. An account that is gone or never existed returns 404; a private account returns its profile and no posts.\n\nReturns profile {user_id, username, full_name, url, bio, links[], avatar, verified, private, followers_count, following_count, posts_count}, count, total_results, results[] {position, and every field of Post's post}, next_cursor.\n\nCosts $6.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 5–18 s, 75 s limit.",
+    "description": "An account's newest twelve posts, each with its likes, comments, date, and media.\n\nUse for an Instagram account's newest twelve posts with their likes and comments, by username.\n\nusername takes a name, @name, or an instagram.com profile link. Each post comes back as Post returns it: likes, comment count, caption, date, every photo and video, coauthors, tagged accounts, and its newest comments. Instagram's account page lists no more than the newest twelve posts, pinned posts first, so there is no next page. A post that fails to load is left out. An account that is gone or never existed returns 404; a private account returns its profile and no posts.\n\nReturns profile {user_id, username, full_name, url, bio, links[], avatar, verified, private, followers_count, following_count, posts_count}, count, total_results, results[] {position, and every field of Post's post}, next_cursor.\n\nCosts $6.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 5–18 s, 75 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1398,7 +1398,7 @@
         },
         "newer_than": {
           "type": "string",
-          "description": "Only posts published at or after this date (`2026-11-01`, from midnight UTC) or time (`2026-11-01T09:00:00Z`). Posts uploaded more than a day before it are not loaded, and you are billed only for the posts returned."
+          "description": "Only posts published at or after this date (`2026-11-01`, from midnight UTC) or time (`2026-11-01T09:00:00Z`). Posts uploaded more than a day before it are not loaded. A call costs the same with it."
         }
       },
       "required": [
@@ -1465,40 +1465,11 @@
     "list": true
   },
   {
-    "name": "instagram_tagged",
-    "api": "instagram",
-    "path": "/v1/instagram/tagged",
-    "title": "Instagram: Tagged Posts",
-    "description": "Posts other accounts tagged an Instagram account in, with their engagement.\n\nUse for posts in which other accounts tagged an Instagram account, such as creator collaborations with a brand.\n\nOne page of about 20 posts in which other accounts tagged this one, newest first: who posted each, its caption, counts, location, and every account tagged. The listing carries no images, so cover is null. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, shortcode, post_id, url, type, caption, hashtags, mentions, published_at, plays_count, likes_count, comments_count, shares_count, paid_partnership, location, author, tagged_users, audio.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 2–8 s, 60 s limit.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "username": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 300,
-          "description": "A username such as `nasa` or `@nasa`, or a link to the profile."
-        },
-        "cursor": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 1000,
-          "description": "`next_cursor` from the previous response. Send it with the same other parameters."
-        }
-      },
-      "required": [
-        "username"
-      ],
-      "additionalProperties": false
-    },
-    "list": true
-  },
-  {
     "name": "instagram_search",
     "api": "instagram",
     "path": "/v1/instagram/search",
     "title": "Instagram: Reels Search",
-    "description": "Instagram reels that match a keyword, with plays, likes, and the video file.\n\nUse to find Instagram reels about a keyword or topic.\n\nOne page of about 20 reels matching q, as Instagram's search ranks them: each reel's caption, cover, video file, plays, likes, comments, length, location, and author. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, shortcode, post_id, url, type, caption, hashtags, published_at, duration_ms, cover, video_url, plays_count, likes_count, comments_count, shares_count, location, author, audio.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 6–15 s, 60 s limit.",
+    "description": "Instagram reels that match a keyword, with likes, comments, and the video file.\n\nUse to find Instagram reels about a keyword or topic.\n\nOne page of up to 24 reels matching q: each reel's caption, cover, video file, likes, comments, length, location, and author, and its plays where Instagram shows them. For a keyword Instagram has no public results for, the reels are ones search engines have indexed, and their plays are null. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, shortcode, post_id, url, type, caption, hashtags, published_at, duration_ms, cover, video_url, plays_count, likes_count, comments_count, shares_count, location, author, audio.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 6–15 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1521,29 +1492,6 @@
       "additionalProperties": false
     },
     "list": true
-  },
-  {
-    "name": "instagram_contact",
-    "api": "instagram",
-    "path": "/v1/instagram/contact",
-    "title": "Instagram: Contacts",
-    "description": "The emails and phone numbers an Instagram account shows, with its website and bio links.\n\nUse for the email and phone an Instagram account shows (business accounts), with its website, for outreach.\n\nusername takes a name, @name, or an instagram.com profile link. contact holds the account's emails (its contact button first, then any in its bio), phone numbers, website, bio links, and whether it is a business account. An account that shows no email or phone returns contact: null, and that request is free. An account that is gone or never existed returns 404.\n\nReturns contact: username, full_name, url, emails[], phones[], website, links[] {url, title}, biography, business_account, verified, private; null when the account shows no email or phone.\n\nCosts $5.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "username": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 300,
-          "description": "The username, such as `bluebottle` or `@bluebottle`, or an instagram.com profile link."
-        }
-      },
-      "required": [
-        "username"
-      ],
-      "additionalProperties": false
-    },
-    "list": false
   },
   {
     "name": "facebook_page",
@@ -1681,7 +1629,7 @@
     "api": "linkedin",
     "path": "/v1/linkedin/profile",
     "title": "LinkedIn: Profiles",
-    "description": "A person's LinkedIn profile, with headline, experience, and education.\n\nUse for one person's LinkedIn profile (headline, about, experience, education), by profile link or id.\n\nOne profile: name, headline, about, location, photo, follower and connection counts, and the badges LinkedIn shows, with every role in experience[] (a current role has end_date null), education[], skills, certifications, and languages. Skills, certifications, the badges and profile_id are often empty or null: LinkedIn does not show them on every profile. Dates are as LinkedIn prints them, such as `Feb 2014` or `2000`. A profile that does not exist returns 404 and is not charged.\n\nReturns profile: profile_id, public_id, url, first_name, last_name, full_name, headline, about, location, city, state, country, country_code, photo, cover_image, followers_count, connections_count, verified, premium, influencer, creator, open_to_work, hiring, experience[], education[], skills, certifications[], languages.\n\nCosts $5.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 60 s limit.",
+    "description": "A person's LinkedIn profile, with headline, experience, and education.\n\nUse for one person's LinkedIn profile (headline, about, experience, education), by profile link or id.\n\nOne profile: name, headline, about, location, photo, follower and connection counts, with the roles in experience[] (a current role has end_date null), education[], skills, certifications, and languages. For about one person in four LinkedIn hides the work history and school names: experience[] is then empty. Skills and certifications are empty where the profile shows none, and profile_id, verified, premium, and hiring are always null. Dates are as LinkedIn prints them, such as `Feb 2014` or `2000`. A profile that does not exist returns 404 and is not charged.\n\nReturns profile: profile_id, public_id, url, first_name, last_name, full_name, headline, about, location, city, state, country, country_code, photo, cover_image, followers_count, connections_count, verified, premium, influencer, creator, open_to_work, hiring, experience[], education[], skills, certifications[], languages.\n\nCosts $5.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1831,7 +1779,7 @@
     "api": "linkedin",
     "path": "/v1/linkedin/posts",
     "title": "LinkedIn: Post Search",
-    "description": "LinkedIn posts that match a search, with their authors, reactions, and comments.\n\nUse to find LinkedIn posts about a keyword or topic.\n\nOne page of ten posts matching q, newest first, each with its author, text, reaction and comment counts. posted narrows them to the last hour, day, week, month, or year. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, published_at, author {name, url, image}, reactions_count, comments_count.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 3–18 s, 60 s limit.",
+    "description": "LinkedIn posts that match a search, with their authors, reactions, and comments.\n\nUse to find LinkedIn posts about a keyword or topic.\n\nOne page of up to 25 posts matching q, newest first, each with its author, text, reaction and comment counts. The posts are ones search engines have indexed, so very new or little-seen posts can be missing. posted narrows them to the last hour, day, week, month, or year. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, published_at, author {name, url, image}, reactions_count, comments_count.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 3–18 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1871,7 +1819,7 @@
     "api": "linkedin",
     "path": "/v1/linkedin/company-posts",
     "title": "LinkedIn: Company Posts",
-    "description": "A LinkedIn company page's posts, newest first.\n\nUse for a company's own LinkedIn posts, newest first.\n\nA company page's posts, newest first, ten a page, with each post's text, date, author, and reaction and comment counts. Reposts name the original author. Pages after the first leave reaction and comment counts null. A company page that does not exist returns 404 and is not charged. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, published_at, author {name, url, image}, reactions_count, comments_count.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
+    "description": "A LinkedIn company page's posts, newest first.\n\nUse for a company's own LinkedIn posts, newest first.\n\nA company page's newest ten or so posts, with each post's text, date, author, and reaction and comment counts. Reposts name the original author. There is no next page. A company page that does not exist returns 404 and is not charged.\n\nReturns results[]: position, post_id, url, text, published_at, author {name, url, image}, reactions_count, comments_count.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1880,12 +1828,6 @@
           "minLength": 1,
           "maxLength": 500,
           "description": "A company page URL such as `https://www.linkedin.com/company/stripe/`, or the name in it."
-        },
-        "cursor": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 1000,
-          "description": "`next_cursor` from the previous response. Send it with the same other parameters."
         }
       },
       "required": [
@@ -1900,7 +1842,7 @@
     "api": "reddit",
     "path": "/v1/reddit/search",
     "title": "Reddit: Search",
-    "description": "Posts from all of Reddit that match a search, with score and comment counts.\n\nUse to find what people say on Reddit about a product, brand or topic, across all of Reddit or one subreddit.\n\nOne page of posts matching q, searched as you wrote it (Reddit's spelling correction is off): about 7 across all of Reddit, 25 or more within a subreddit. sort and time order and narrow them as Reddit's own search does. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, title, author, author_id, subreddit, published_at, score, comments_count, body, link_url, media, nsfw, and more.\n\nCosts $2.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
+    "description": "Posts from all of Reddit that match a search, with score and comment counts.\n\nUse to find what people say on Reddit about a product, brand or topic, across all of Reddit or one subreddit.\n\nOne page of posts matching q, searched as you wrote it (Reddit's spelling correction is off): about 20, each with its title, author, score, and comment count. The results do not show a post's text or link: send post_id to Posts for those. sort and time order and narrow them as Reddit's own search does. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, title, author, subreddit, published_at, score, comments_count, nsfw, and more; body and link_url are null in a search.\n\nCosts $2.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 2–8 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2061,7 +2003,7 @@
     "api": "twitter",
     "path": "/v1/twitter/search",
     "title": "X (Twitter): Search",
-    "description": "Posts on X that match a search, newest or top first, with their engagement.\n\nUse to find posts on X about a keyword, topic or hashtag, newest or top first.\n\nOne page of about 20 posts matching q. q takes X's own search operators (from:NASA, lang:en, since:2026-01-01, -filter:replies). sort picks latest or top; media keeps photos or videos only. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, author, published_at, likes, reposts, replies, quotes, views, is_reply, media, and more.\n\nCosts $1.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 2–20 s, 60 s limit.",
+    "description": "Posts on X that match a search, newest or top first, with their engagement.\n\nUse to find posts on X about a keyword, topic or hashtag, newest or top first. It finds indexed posts, not a live feed.\n\nOne page of up to 25 posts matching q, each with its counts as they are now. The posts are ones search engines have indexed, so very new or little-seen posts can be missing: it is not a live feed. q takes words, \"a phrase\", -word, from:NASA, lang:en, since:2026-01-01, until:2026-02-01, filter:replies, and -filter:replies; another operator returns 400. sort picks latest or top; media keeps photos or videos only. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, author, published_at, likes, reposts, replies, quotes, views, is_reply, media, and more.\n\nCosts $1.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 4–18 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2069,7 +2011,7 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 512,
-          "description": "What to search for; X's search operators work."
+          "description": "Words, `\"a phrase\"`, `-word`, `from:`, `lang:`, `since:`, `until:`, `filter:replies`, or `-filter:replies`."
         },
         "sort": {
           "default": "latest",
@@ -2130,7 +2072,7 @@
     "api": "twitter",
     "path": "/v1/twitter/posts",
     "title": "X (Twitter): Account Posts",
-    "description": "An X account's posts, newest first, with or without its replies.\n\nUse for what an X account posted recently, by username.\n\nOne page of about 20 of an account's posts, newest first, pinned posts marked. replies=true adds its replies to others, as its Replies tab shows them. A protected account returns an empty list. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, published_at, likes, reposts, replies, quotes, bookmarks, views, pinned, media, and more.\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 60 s limit.",
+    "description": "An X account's posts, newest first, with their engagement.\n\nUse for what an X account posted recently, by username.\n\nOne page of about 20 of an account's posts, newest first, pinned posts marked. For some large accounts X shows only a pick of about 100 of their best posts: those come back in one page, newest first, with recent ones found through search added, and next_cursor is null. A protected account returns an empty list. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, published_at, likes, reposts, replies, quotes, bookmarks, views, pinned, media, and more.\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–8 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2139,21 +2081,6 @@
           "minLength": 1,
           "maxLength": 300,
           "description": "A username such as `NASA`, `@NASA`, or a link to the account."
-        },
-        "replies": {
-          "anyOf": [
-            {
-              "type": "boolean"
-            },
-            {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            }
-          ],
-          "description": "`true` to include its replies to others. Default false."
         },
         "cursor": {
           "type": "string",
@@ -2197,7 +2124,7 @@
     "api": "twitter",
     "path": "/v1/twitter/replies",
     "title": "X (Twitter): Replies",
-    "description": "The replies to an X post, with their authors and engagement.\n\nUse for the replies to an X post.\n\nOne page of 20 to 40 replies to a post, in the order X shows them, each a post of its own with its author and counts. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, author, published_at, likes, reposts, replies, views, media, and more.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
+    "description": "The first replies to an X post, with their authors and engagement.\n\nUse for the first few replies to an X post.\n\nThe first few replies X shows under a post, in its order, each a post of its own with its author and counts. There is no next page: post.replies on Posts counts them all.\n\nReturns results[]: position, post_id, url, text, author, published_at, likes, reposts, replies, views, media, and more.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2206,12 +2133,6 @@
           "minLength": 1,
           "maxLength": 500,
           "description": "A post id such as `2129651839171780983`, or the post's link (x.com or twitter.com)."
-        },
-        "cursor": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 1000,
-          "description": "`next_cursor` from the previous response. Send it with the same other parameters."
         }
       },
       "required": [
@@ -2222,69 +2143,11 @@
     "list": true
   },
   {
-    "name": "twitter_followers",
-    "api": "twitter",
-    "path": "/v1/twitter/followers",
-    "title": "X (Twitter): Followers",
-    "description": "The accounts that follow an X account, newest first.\n\nUse for the accounts that follow an X account.\n\nOne page of about 70 accounts following this one, most recent followers first, each with its bio, location, and counts. A protected account returns an empty list. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, user_id, username, url, name, bio, location, image, joined_at, followers, following, verified.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 60 s limit.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "username": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 300,
-          "description": "A username such as `NASA`, `@NASA`, or a link to the account."
-        },
-        "cursor": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 1000,
-          "description": "`next_cursor` from the previous response. Send it with the same other parameters."
-        }
-      },
-      "required": [
-        "username"
-      ],
-      "additionalProperties": false
-    },
-    "list": true
-  },
-  {
-    "name": "twitter_following",
-    "api": "twitter",
-    "path": "/v1/twitter/following",
-    "title": "X (Twitter): Following",
-    "description": "The accounts an X account follows, newest first.\n\nUse for the accounts an X account follows.\n\nOne page of about 70 accounts this one follows, most recently followed first, each with its bio, location, and counts. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, user_id, username, url, name, bio, location, image, joined_at, followers, following, verified.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 60 s limit.",
-    "inputSchema": {
-      "type": "object",
-      "properties": {
-        "username": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 300,
-          "description": "A username such as `NASA`, `@NASA`, or a link to the account."
-        },
-        "cursor": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 1000,
-          "description": "`next_cursor` from the previous response. Send it with the same other parameters."
-        }
-      },
-      "required": [
-        "username"
-      ],
-      "additionalProperties": false
-    },
-    "list": true
-  },
-  {
     "name": "twitter_users",
     "api": "twitter",
     "path": "/v1/twitter/users",
     "title": "X (Twitter): Account Search",
-    "description": "X accounts that match a name or keyword.\n\nUse to find X accounts by name or keyword, such as to get a username.\n\nOne page of about 20 accounts matching q, as X's People search ranks them. Counts are null where X's search does not show them; Profiles has them all. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, user_id, username, url, name, bio, location, image, joined_at, followers, following, verified.\n\nCosts $1.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
+    "description": "X accounts that match a name or keyword.\n\nUse to find X accounts by name or keyword, such as to get a username.\n\nOne page of accounts whose name, username, or bio matches q, each with its bio and counts. The accounts are ones search engines have indexed, so small ones can be missing. There is no next page.\n\nReturns results[]: position, user_id, username, url, name, bio, location, image, joined_at, followers, following, verified.\n\nCosts $1.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 3–12 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2293,12 +2156,6 @@
           "minLength": 1,
           "maxLength": 200,
           "description": "A name or keyword."
-        },
-        "cursor": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 1000,
-          "description": "`next_cursor` from the previous response. Send it with the same other parameters."
         }
       },
       "required": [
@@ -3043,7 +2900,7 @@
     "api": "trustpilot",
     "path": "/v1/trustpilot/search",
     "title": "Trustpilot: Business Search",
-    "description": "Find public Trustpilot businesses by name or domain query.\n\nUse to find businesses on Trustpilot by name or domain, with TrustScore and review count.\n\nOne Trustpilot search page per call. Search country is echoed and does not filter.\n\nReturns categories[] that match q, then count, total_results, results[] of businesses {business_id, name, domain, trust_score, reviews_count, profile_url, ...}, and next_cursor.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 10–15 s, 45 s limit.",
+    "description": "Find public Trustpilot businesses by name or domain query.\n\nUse to find businesses on Trustpilot by name or domain, with TrustScore and review count.\n\nOne Trustpilot search page per call. Search country is echoed and does not filter.\n\nReturns categories[] that match q, then count, total_results, results[] of businesses {business_id, name, domain, trust_score, reviews_count, profile_url, ...}, and next_cursor.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 7–30 s, 45 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3101,7 +2958,7 @@
     "api": "trustpilot",
     "path": "/v1/trustpilot/categories",
     "title": "Trustpilot: Category Rankings",
-    "description": "Public businesses in a Trustpilot category.\n\nUse to rank the businesses in a Trustpilot category (\"best rated banks in the UK\").\n\nCategory country filters. Trustpilot caps the listing around 10,000 hits.\n\nReturns category, parent, top_level, subcategories[], siblings[] (each {category, name, parent_category, businesses_count, url}), then count, total_results, results[] of businesses, and next_cursor.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 12–20 s, 45 s limit.",
+    "description": "Public businesses in a Trustpilot category.\n\nUse to rank the businesses in a Trustpilot category (\"best rated banks in the UK\").\n\nCategory country filters. Trustpilot caps the listing around 10,000 hits.\n\nReturns category, parent, top_level, subcategories[], siblings[] (each {category, name, parent_category, businesses_count, url}), then count, total_results, results[] of businesses, and next_cursor.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 7–30 s, 45 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3162,7 +3019,7 @@
     "api": "reuters",
     "path": "/v1/reuters/search",
     "title": "Reuters: Headlines",
-    "description": "One reuters.com section or author listing.\n\nUse for the latest Reuters headlines in a section (world, business, markets) or by an author. Gives the article url reuters_article takes.\n\nsection is a path such as world or business/finance. author is a reuters.com/authors/ slug. Send one, not both. A listing is one page, so there is no page or cursor.\n\nReturns listing {title, url}, then results[]: position, article_id, title, url, summary, published_at, updated_at, section, kicker, authors[{name, url}], image, content_type, premium. total_results on author pages; next_cursor is always null.\n\nCosts $2.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 50 s limit.",
+    "description": "One reuters.com section or author listing.\n\nUse for the latest Reuters headlines in a section (world, business, markets) or by an author. Gives the article url reuters_article takes.\n\nsection is a path such as world or business/finance. author is a reuters.com/authors/ slug. Send one, not both. A listing is one page, so there is no page or cursor.\n\nReturns listing {title, url}, then results[]: position, article_id, title, url, summary, published_at, updated_at, section, kicker, authors[{name, url}], image, content_type, premium. total_results on author pages; next_cursor is always null.\n\nCosts $2.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–2 s, 50 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {

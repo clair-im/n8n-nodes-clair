@@ -341,7 +341,7 @@ export const tiktokDescription: INodeProperties[] = [
 				],
 				default: 'relevance',
 				description:
-					'<code>relevance</code>, <code>likes</code>, or <code>date</code>. Default relevance.',
+					'<code>relevance</code>, <code>likes</code> (within each page), or <code>date</code>. Default relevance.',
 				routing: {
 					send: {
 						type: 'query',

@@ -134,11 +134,11 @@ export const googleSearchDescription: INodeProperties[] = [
 				type: 'number',
 				typeOptions: {
 					minValue: 1,
-					maxValue: 10,
+					maxValue: 3,
 				},
 				default: 1,
 				description:
-					'Page to open, 1 to 10. Default 1. Send <code>page</code> or <code>cursor</code>, not both.',
+					'Page to open, 1 to 3. Default 1. Send <code>page</code> or <code>cursor</code>, not both.',
 				routing: {
 					send: {
 						type: 'query',

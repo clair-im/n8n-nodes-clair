@@ -58,7 +58,7 @@ on the node; the rest are under **Additional Fields**.
 - **Google Search**: Search
 - **Google Trends Data**: Get Trends
 - **Indeed**: Get Company, Get Company Reviews, Get Job, Search Companies, Search Jobs
-- **Instagram**: Get Account Posts, Get Account Reels, Get Comments, Get Contact Details, Get Hashtag Posts, Get Post, Get Profile, Get Tagged Posts, Search Reels
+- **Instagram**: Get Account Posts, Get Account Reels, Get Comments, Get Hashtag Posts, Get Post, Get Profile, Search Reels
 - **LinkedIn**: Get Company, Get Company Posts, Get Job, Get Profile, Search Jobs, Search Posts
 - **Meta Ad Library**: Get Ads
 - **Reddit**: Get Comments, Get Post, Get Subreddit Posts, Search
@@ -69,7 +69,7 @@ on the node; the rest are under **Additional Fields**.
 - **Trustpilot**: Get Category Rankings, Get Reviews, Search Businesses
 - **Web Scraper**: Scrape Page
 - **Website Contact**: Get
-- **X (Twitter)**: Get Account Posts, Get Followers, Get Following, Get Post, Get Profile, Get Replies, Search Accounts, Search Posts
+- **X (Twitter)**: Get Account Posts, Get Post, Get Profile, Get Replies, Search Accounts, Search Posts
 - **YouTube**: Get Channel Videos, Get Comments, Get Transcript, Get Video, Search
 <!-- operations:end -->
 

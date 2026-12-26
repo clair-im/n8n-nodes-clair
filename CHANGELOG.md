@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+- Removed four operations whose endpoints Clair has retired: Instagram's Get
+  Contact Details and Get Tagged Posts, and X's Get Followers and Get
+  Following. A workflow that uses one gets a 410 error from the API.
+- X: Get Account Posts no longer has Replies; Get Replies and Search Accounts
+  return one page, so they have no Cursor.
+- LinkedIn: Get Company Posts returns one page, so it has no Cursor.
+- Google Search: Page goes up to 3.
+
 ## 0.1.1
 
 - Passes n8n's package scan. Five sources have singular names: Google Maps

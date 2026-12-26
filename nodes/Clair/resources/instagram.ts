@@ -86,19 +86,6 @@ export const instagramDescription: INodeProperties[] = [
 				},
 			},
 			{
-				name: 'Get Contact Details',
-				value: 'getContactDetails',
-				action: 'Get contact details',
-				description:
-					'The emails and phone numbers an Instagram account shows, with its website and bio links',
-				routing: {
-					request: {
-						method: 'GET',
-						url: '/v1/instagram/contact',
-					},
-				},
-			},
-			{
 				name: 'Get Hashtag Posts',
 				value: 'getHashtagPosts',
 				action: 'Get hashtag posts',
@@ -146,33 +133,11 @@ export const instagramDescription: INodeProperties[] = [
 				},
 			},
 			{
-				name: 'Get Tagged Posts',
-				value: 'getTaggedPosts',
-				action: 'Get tagged posts',
-				description: 'Posts other accounts tagged an Instagram account in, with their engagement',
-				routing: {
-					request: {
-						method: 'GET',
-						url: '/v1/instagram/tagged',
-					},
-					output: {
-						postReceive: [
-							{
-								type: 'rootProperty',
-								enabled: '={{ $parameter.splitResults }}',
-								properties: {
-									property: 'results',
-								},
-							},
-						],
-					},
-				},
-			},
-			{
 				name: 'Search Reels',
 				value: 'searchReels',
 				action: 'Search reels',
-				description: 'Instagram reels that match a keyword, with plays, likes, and the video file',
+				description:
+					'Instagram reels that match a keyword, with likes, comments, and the video file',
 				routing: {
 					request: {
 						method: 'GET',
@@ -311,7 +276,7 @@ export const instagramDescription: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Only posts published at or after this date (<code>2026-11-01</code>, from midnight UTC) or time (<code>2026-11-01T09:00:00Z</code>). Posts uploaded more than a day before it are not loaded, and you are billed only for the posts returned.',
+					'Only posts published at or after this date (<code>2026-11-01</code>, from midnight UTC) or time (<code>2026-11-01T09:00:00Z</code>). Posts uploaded more than a day before it are not loaded. A call costs the same with it.',
 				routing: {
 					send: {
 						type: 'query',
@@ -463,70 +428,6 @@ export const instagramDescription: INodeProperties[] = [
 			'Whether to output one item per result. Turn off to get the whole response, with <code>next_cursor</code> for the next page.',
 	},
 	{
-		displayName: 'Username',
-		name: 'username',
-		type: 'string',
-		required: true,
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['getTaggedPosts'],
-			},
-		},
-		description:
-			'A username such as <code>nasa</code> or <code>@nasa</code>, or a link to the profile',
-		routing: {
-			send: {
-				type: 'query',
-				property: 'username',
-			},
-		},
-	},
-	{
-		displayName: 'Additional Fields',
-		name: 'additionalFields',
-		type: 'collection',
-		placeholder: 'Add Field',
-		default: {},
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['getTaggedPosts'],
-			},
-		},
-		options: [
-			{
-				displayName: 'Cursor',
-				name: 'cursor',
-				type: 'string',
-				default: '',
-				description:
-					'<code>next_cursor</code> from the previous response. Send it with the same other parameters.',
-				routing: {
-					send: {
-						type: 'query',
-						property: 'cursor',
-					},
-				},
-			},
-		],
-	},
-	{
-		displayName: 'Split Results Into Items',
-		name: 'splitResults',
-		type: 'boolean',
-		default: true,
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['getTaggedPosts'],
-			},
-		},
-		description:
-			'Whether to output one item per result. Turn off to get the whole response, with <code>next_cursor</code> for the next page.',
-	},
-	{
 		displayName: 'Query',
 		name: 'q',
 		type: 'string',
@@ -588,26 +489,5 @@ export const instagramDescription: INodeProperties[] = [
 		},
 		description:
 			'Whether to output one item per result. Turn off to get the whole response, with <code>next_cursor</code> for the next page.',
-	},
-	{
-		displayName: 'Username',
-		name: 'username',
-		type: 'string',
-		required: true,
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['getContactDetails'],
-			},
-		},
-		description:
-			'The username, such as <code>bluebottle</code> or <code>@bluebottle</code>, or an instagram.com profile link',
-		routing: {
-			send: {
-				type: 'query',
-				property: 'username',
-			},
-		},
 	},
 ];

@@ -84,7 +84,6 @@ const OPERATION_NAMES = {
 	'/v1/indeed/company': 'Get Company',
 	'/v1/instagram/post': 'Get Post',
 	'/v1/instagram/profile': 'Get Profile',
-	'/v1/instagram/contact': 'Get Contact Details',
 	'/v1/linkedin/profile': 'Get Profile',
 	'/v1/linkedin/company': 'Get Company',
 	'/v1/reddit/post': 'Get Post',

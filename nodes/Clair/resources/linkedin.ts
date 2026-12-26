@@ -530,35 +530,6 @@ export const linkedinDescription: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Additional Fields',
-		name: 'additionalFields',
-		type: 'collection',
-		placeholder: 'Add Field',
-		default: {},
-		displayOptions: {
-			show: {
-				resource: ['linkedin'],
-				operation: ['getCompanyPosts'],
-			},
-		},
-		options: [
-			{
-				displayName: 'Cursor',
-				name: 'cursor',
-				type: 'string',
-				default: '',
-				description:
-					'<code>next_cursor</code> from the previous response. Send it with the same other parameters.',
-				routing: {
-					send: {
-						type: 'query',
-						property: 'cursor',
-					},
-				},
-			},
-		],
-	},
-	{
 		displayName: 'Split Results Into Items',
 		name: 'splitResults',
 		type: 'boolean',

@@ -18,57 +18,11 @@ export const twitterDescription: INodeProperties[] = [
 				name: 'Get Account Posts',
 				value: 'getAccountPosts',
 				action: 'Get account posts',
-				description: "An X account's posts, newest first, with or without its replies",
+				description: "An X account's posts, newest first, with their engagement",
 				routing: {
 					request: {
 						method: 'GET',
 						url: '/v1/twitter/posts',
-					},
-					output: {
-						postReceive: [
-							{
-								type: 'rootProperty',
-								enabled: '={{ $parameter.splitResults }}',
-								properties: {
-									property: 'results',
-								},
-							},
-						],
-					},
-				},
-			},
-			{
-				name: 'Get Followers',
-				value: 'getFollowers',
-				action: 'Get followers',
-				description: 'The accounts that follow an X account, newest first',
-				routing: {
-					request: {
-						method: 'GET',
-						url: '/v1/twitter/followers',
-					},
-					output: {
-						postReceive: [
-							{
-								type: 'rootProperty',
-								enabled: '={{ $parameter.splitResults }}',
-								properties: {
-									property: 'results',
-								},
-							},
-						],
-					},
-				},
-			},
-			{
-				name: 'Get Following',
-				value: 'getFollowing',
-				action: 'Get following',
-				description: 'The accounts an X account follows, newest first',
-				routing: {
-					request: {
-						method: 'GET',
-						url: '/v1/twitter/following',
 					},
 					output: {
 						postReceive: [
@@ -112,7 +66,7 @@ export const twitterDescription: INodeProperties[] = [
 				name: 'Get Replies',
 				value: 'getReplies',
 				action: 'Get replies',
-				description: 'The replies to an X post, with their authors and engagement',
+				description: 'The first replies to an X post, with their authors and engagement',
 				routing: {
 					request: {
 						method: 'GET',
@@ -192,7 +146,8 @@ export const twitterDescription: INodeProperties[] = [
 				operation: ['searchPosts'],
 			},
 		},
-		description: "What to search for; X's search operators work",
+		description:
+			'Words, <code>"a phrase"</code>, <code>-word</code>, <code>from:</code>, <code>lang:</code>, <code>since:</code>, <code>until:</code>, <code>filter:replies</code>, or <code>-filter:replies</code>',
 		routing: {
 			send: {
 				type: 'query',
@@ -358,19 +313,6 @@ export const twitterDescription: INodeProperties[] = [
 					},
 				},
 			},
-			{
-				displayName: 'Replies',
-				name: 'replies',
-				type: 'boolean',
-				default: false,
-				description: 'Whether to include its replies to others',
-				routing: {
-					send: {
-						type: 'query',
-						property: 'replies',
-					},
-				},
-			},
 		],
 	},
 	{
@@ -430,35 +372,6 @@ export const twitterDescription: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Additional Fields',
-		name: 'additionalFields',
-		type: 'collection',
-		placeholder: 'Add Field',
-		default: {},
-		displayOptions: {
-			show: {
-				resource: ['twitter'],
-				operation: ['getReplies'],
-			},
-		},
-		options: [
-			{
-				displayName: 'Cursor',
-				name: 'cursor',
-				type: 'string',
-				default: '',
-				description:
-					'<code>next_cursor</code> from the previous response. Send it with the same other parameters.',
-				routing: {
-					send: {
-						type: 'query',
-						property: 'cursor',
-					},
-				},
-			},
-		],
-	},
-	{
 		displayName: 'Split Results Into Items',
 		name: 'splitResults',
 		type: 'boolean',
@@ -467,134 +380,6 @@ export const twitterDescription: INodeProperties[] = [
 			show: {
 				resource: ['twitter'],
 				operation: ['getReplies'],
-			},
-		},
-		description:
-			'Whether to output one item per result. Turn off to get the whole response, with <code>next_cursor</code> for the next page.',
-	},
-	{
-		displayName: 'Username',
-		name: 'username',
-		type: 'string',
-		required: true,
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['twitter'],
-				operation: ['getFollowers'],
-			},
-		},
-		description:
-			'A username such as <code>NASA</code>, <code>@NASA</code>, or a link to the account',
-		routing: {
-			send: {
-				type: 'query',
-				property: 'username',
-			},
-		},
-	},
-	{
-		displayName: 'Additional Fields',
-		name: 'additionalFields',
-		type: 'collection',
-		placeholder: 'Add Field',
-		default: {},
-		displayOptions: {
-			show: {
-				resource: ['twitter'],
-				operation: ['getFollowers'],
-			},
-		},
-		options: [
-			{
-				displayName: 'Cursor',
-				name: 'cursor',
-				type: 'string',
-				default: '',
-				description:
-					'<code>next_cursor</code> from the previous response. Send it with the same other parameters.',
-				routing: {
-					send: {
-						type: 'query',
-						property: 'cursor',
-					},
-				},
-			},
-		],
-	},
-	{
-		displayName: 'Split Results Into Items',
-		name: 'splitResults',
-		type: 'boolean',
-		default: true,
-		displayOptions: {
-			show: {
-				resource: ['twitter'],
-				operation: ['getFollowers'],
-			},
-		},
-		description:
-			'Whether to output one item per result. Turn off to get the whole response, with <code>next_cursor</code> for the next page.',
-	},
-	{
-		displayName: 'Username',
-		name: 'username',
-		type: 'string',
-		required: true,
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['twitter'],
-				operation: ['getFollowing'],
-			},
-		},
-		description:
-			'A username such as <code>NASA</code>, <code>@NASA</code>, or a link to the account',
-		routing: {
-			send: {
-				type: 'query',
-				property: 'username',
-			},
-		},
-	},
-	{
-		displayName: 'Additional Fields',
-		name: 'additionalFields',
-		type: 'collection',
-		placeholder: 'Add Field',
-		default: {},
-		displayOptions: {
-			show: {
-				resource: ['twitter'],
-				operation: ['getFollowing'],
-			},
-		},
-		options: [
-			{
-				displayName: 'Cursor',
-				name: 'cursor',
-				type: 'string',
-				default: '',
-				description:
-					'<code>next_cursor</code> from the previous response. Send it with the same other parameters.',
-				routing: {
-					send: {
-						type: 'query',
-						property: 'cursor',
-					},
-				},
-			},
-		],
-	},
-	{
-		displayName: 'Split Results Into Items',
-		name: 'splitResults',
-		type: 'boolean',
-		default: true,
-		displayOptions: {
-			show: {
-				resource: ['twitter'],
-				operation: ['getFollowing'],
 			},
 		},
 		description:
@@ -619,35 +404,6 @@ export const twitterDescription: INodeProperties[] = [
 				property: 'q',
 			},
 		},
-	},
-	{
-		displayName: 'Additional Fields',
-		name: 'additionalFields',
-		type: 'collection',
-		placeholder: 'Add Field',
-		default: {},
-		displayOptions: {
-			show: {
-				resource: ['twitter'],
-				operation: ['searchAccounts'],
-			},
-		},
-		options: [
-			{
-				displayName: 'Cursor',
-				name: 'cursor',
-				type: 'string',
-				default: '',
-				description:
-					'<code>next_cursor</code> from the previous response. Send it with the same other parameters.',
-				routing: {
-					send: {
-						type: 'query',
-						property: 'cursor',
-					},
-				},
-			},
-		],
 	},
 	{
 		displayName: 'Split Results Into Items',
