@@ -198,7 +198,8 @@ export const glassdoorDescription: INodeProperties[] = [
 				name: 'location',
 				type: 'string',
 				default: '',
-				description: "City or region. Mapped to Glassdoor's <code>locKeyword</code>.",
+				description:
+					'City, state or country, such as <code>Portland, OR</code>, <code>Texas</code> or <code>London, UK</code>. Matched to the first place Glassdoor suggests; <code>400 unknown_location</code> when it knows none. Omit to search the whole United States.',
 				routing: {
 					send: {
 						type: 'query',

@@ -89,7 +89,7 @@
     "api": "screenshot",
     "path": "/v1/screenshot",
     "title": "Screenshot: Page Screenshot & PDF",
-    "description": "Render any public webpage as PNG, JPEG, or PDF.\n\nUse to visually inspect a webpage or export it as PDF: captures PNG, JPEG, or PDF in headless Chromium (supports full_page, viewport width/height, and dark_mode). PNG and JPEG captures are returned directly as images.\n\nOpens the page in headless Chromium with images, stylesheets, and web fonts enabled while blocking third-party ad and analytics trackers. Returns the capture as base64 alongside final_url, HTTP status, title, dimensions, and byte size. When called through Clair's remote MCP server, PNG and JPEG captures are returned directly as MCP image content blocks.\n\nReturns query {url, format, width, height, full_page, dark_mode, delay_ms}, then capture {final_url, status, title, format, content_type, width, height, bytes, data_base64}.\n\nCosts $1.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 3–9 s, 45 s limit.",
+    "description": "Render any public webpage as PNG, JPEG, or PDF.\n\nUse to visually inspect a webpage or export it as PDF: captures PNG, JPEG, or PDF in headless Chromium (supports full_page, viewport width/height, and dark_mode). PNG and JPEG captures are returned directly as images.\n\nOpens the page in headless Chromium with images, stylesheets, and web fonts enabled while blocking third-party ad and analytics trackers. Returns the capture as base64 alongside final_url, HTTP status, title, dimensions, and byte size. When called through Clair's remote MCP server, PNG and JPEG captures are returned directly as MCP image content blocks.\n\nReturns query {url, format, width, height, full_page, dark_mode, delay_ms}, then capture {final_url, status, title, format, content_type, width, height, bytes, data_base64}.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 3–9 s, 45 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -312,7 +312,7 @@
         "zip_code": {
           "type": "string",
           "pattern": "^[A-Z0-9][A-Z0-9 -]{1,9}$",
-          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate."
+          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for `nl` and `be`, where it returns 400."
         }
       },
       "required": [],
@@ -341,7 +341,7 @@
         "zip_code": {
           "type": "string",
           "pattern": "^[A-Z0-9][A-Z0-9 -]{1,9}$",
-          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate."
+          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for `nl` and `be`, where it returns 400."
         }
       },
       "required": [
@@ -356,7 +356,7 @@
     "api": "amazon",
     "path": "/v1/amazon/reviews",
     "title": "Amazon: Reviews",
-    "description": "Top customer reviews and the star breakdown for one ASIN, outside amazon.com.\n\nUse for the text of an Amazon product's top reviews (up to about 13) and its star breakdown, by asin. Not on amazon.com (country=us returns 400, free); the other nine marketplaces work. For the review summary on any marketplace, amazon_product has it.\n\nReads the reviews a product page shows, up to about 13. country=us is not supported: it returns 400 without a charge. The other nine marketplaces work. The product page shows only its top reviews, so there is no page parameter.\n\nReturns product {asin, title, rating, ratings_count, rating_distribution}, then count, results[], next_cursor (null). results[]: review_id, title, body, rating, author, date, country, verified_purchase, variant, helpful_votes_count, url.\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 2–4 s, 60 s limit.",
+    "description": "Top customer reviews and the star breakdown for one ASIN, outside amazon.com.\n\nUse for the text of an Amazon product's top reviews (up to about 13) and its star breakdown, by asin. Not on amazon.com (country=us returns 400, free); the other nine marketplaces work. For the review summary on any marketplace, amazon_product has it.\n\nReads the reviews a product page shows, up to about 13. country=us is not supported: it returns 400 without a charge. The other nine marketplaces work. The product page shows only its top reviews, so there is no page parameter.\n\nReturns product {asin, title, rating, ratings_count, rating_distribution}, then count, results[], next_cursor (null). results[]: review_id, title, body, rating, author, date, country, verified_purchase, variant, helpful_votes_count, url.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 2–4 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -372,7 +372,7 @@
         "zip_code": {
           "type": "string",
           "pattern": "^[A-Z0-9][A-Z0-9 -]{1,9}$",
-          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate."
+          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for `nl` and `be`, where it returns 400."
         }
       },
       "required": [
@@ -403,7 +403,7 @@
         "zip_code": {
           "type": "string",
           "pattern": "^[A-Z0-9][A-Z0-9 -]{1,9}$",
-          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate."
+          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for `nl` and `be`, where it returns 400."
         }
       },
       "required": [
@@ -434,7 +434,7 @@
         "zip_code": {
           "type": "string",
           "pattern": "^[A-Z0-9][A-Z0-9 -]{1,9}$",
-          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate."
+          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for `nl` and `be`, where it returns 400."
         }
       },
       "required": [
@@ -465,7 +465,7 @@
         "zip_code": {
           "type": "string",
           "pattern": "^[A-Z0-9][A-Z0-9 -]{1,9}$",
-          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate."
+          "description": "Delivery postal code in that country, e.g. `10001`. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for `nl` and `be`, where it returns 400."
         }
       },
       "required": [
@@ -513,7 +513,7 @@
         "zip_code": {
           "type": "string",
           "pattern": "^[A-Z0-9][A-Z0-9 -]{1,9}$",
-          "description": "Accepted and ignored: best-seller lists are read without a delivery postcode, at the usual rate."
+          "description": "Accepted and ignored: best-seller lists are read without a delivery postcode."
         }
       },
       "required": [
@@ -549,7 +549,7 @@
         "zip_code": {
           "type": "string",
           "pattern": "^[A-Z0-9][A-Z0-9 -]{1,9}$",
-          "description": "Accepted and ignored: best-seller lists are read without a delivery postcode, at the usual rate."
+          "description": "Accepted and ignored: best-seller lists are read without a delivery postcode."
         }
       },
       "required": [],
@@ -562,7 +562,7 @@
     "api": "google-search",
     "path": "/v1/google-search",
     "title": "Google Search: Search Results",
-    "description": "Google results page: organic hits, knowledge graph, People also ask, local pack, videos, and related searches.\n\nUse to search Google: organic results, People also ask, knowledge graph, local pack and related searches, by country and language, with date filters. For Google's AI answer to the query, use google_ai_overview or google_ai_mode; for news, google_news.\n\nOne Google results page per request. Organic hits come with their address, source, date, and sitelinks. Page size is 10 organic results. next_cursor, sent back as cursor, opens the next 10 hits; page opens one directly. A search goes 3 pages deep, where Google stops showing results to visitors.\n\nq is required. language is the interface language; country sets where the search is made from (default us).\n\npage is 1 to 3, default 1. Each page is one request.\n\nReturns results[]: position, title, url, source, displayed_url, date, snippet, duration, sitelinks. Also knowledge_graph (title, type, description, facts), ai_overview (text, sources) when Google's page carries one, people_also_ask[], related_searches[], local_results[] (name, rating, reviews_count, price, type, address), and videos[] (title, url, platform, channel, date, duration). Sections Google does not show are null or empty. next_cursor opens the next page.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 6–25 s, 60 s limit.",
+    "description": "Google results page: organic hits, knowledge graph, People also ask, local pack, videos, and related searches.\n\nUse to search Google: organic results, People also ask, knowledge graph, local pack and related searches, by country and language, with date filters. For Google's AI answer to the query, use google_ai_overview or google_ai_mode; for news, google_news.\n\nOne Google results page per request. Organic hits come with their address, source, date, and sitelinks. Page size is 10 organic results. next_cursor, sent back as cursor, opens the next 10 hits; page opens one directly. A search goes 3 pages deep, where Google stops showing results to visitors.\n\nq is required. language is the interface language; country sets where the search is made from (default us).\n\npage is 1 to 3, default 1. Each page is one request.\n\nReturns results[]: position, title, url, source, displayed_url, date, snippet, duration, sitelinks. Also knowledge_graph (title, type, description, facts), ai_overview (text, sources) when Google's page carries one, people_also_ask[], related_searches[], local_results[] (name, rating, reviews_count, price, type, address), and videos[] (title, url, platform, channel, date, duration). Sections Google does not show are null or empty. next_cursor opens the next page.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 6–25 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -681,7 +681,7 @@
     "api": "google-maps",
     "path": "/v1/google-maps/search",
     "title": "Google Maps: Places",
-    "description": "Places for a Maps query, such as plumbers in Denver.\n\nUse to find local businesses or places for a query and area (\"dentists in Austin\"): 20 to 120 places with rating, phone, website and address. For every place across a whole city, use google_maps_area; for their emails too, google_maps_contacts; for hours and reviews of one place, google_maps_place.\n\nOne Maps results list per request: 20 places, or up to 120 with places, the most Google lists for one search; Google ends some lists sooner. Repeats removed. Put the area in q, or pass latitude and longitude to search around a point. Phone and website come with most places, storefronts (cafés, restaurants, dentists) included; price, the week's hours, and reviews are on GET /v1/google-maps/place. For more than one list holds, Area Search (GET /v1/google-maps/area) searches a square as a grid of tiles.\n\nNo paging: one call returns the whole list, so there is no page or cursor and next_cursor is always null. places sets how many it loads.\n\nReturns count, total_results (null), results[], next_cursor (null). results[]: position, title, place_id, data_id, cid, latitude, longitude, rating, reviews_count, category, price, address, open_state, phone, website, description, wheelchair_accessible, action_links[]{label, url}, thumbnail, sponsored, url.\n\nCosts $6.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 90 s limit.",
+    "description": "Places for a Maps query, such as plumbers in Denver.\n\nUse to find local businesses or places for a query and area (\"dentists in Austin\"): 20 places a page with rating, phone, website, full address and the week's hours; send next_cursor back as cursor for more. For every place across a whole city, use google_maps_area; for their emails too, google_maps_contacts; for reviews of one place, google_maps_place.\n\nOne page of the Maps results list per request, up to 20 places. Send next_cursor back as cursor for the next page, until it is null: Google ends most lists between 130 and 260 places. Put the area in q, or pass latitude and longitude to search around a point. Phone, website, the full address, and the week's hours come with most places; reviews are on GET /v1/google-maps/place. For more than one list holds, Area Search (GET /v1/google-maps/area) searches a square as a grid of tiles.\n\nFollow next_cursor rather than counting page up: a cursor keeps the list in one order. Google can still repeat a place on a later page, so keep one row per place_id.\n\nReturns count, total_results (null), results[], next_cursor. results[]: position, title, place_id, data_id, cid, latitude, longitude, rating, reviews_count, category, categories[], price, address, neighborhood, street, city, state, postal_code, country_code, timezone, permanently_closed, open_state, hours[]{day, hours}, phone, phone_e164, website, description, wheelchair_accessible, action_links[]{label, url}, thumbnail, sponsored, url.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 90 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -715,11 +715,23 @@
           "maximum": 21,
           "description": "Map zoom 3 to 21 when `latitude` is set. Default 14."
         },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15,
+          "description": "Page to open, 1 to 15. Default 1. Send `page` or `cursor`, not both."
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "`next_cursor` from the previous response. Send it with the same other parameters."
+        },
         "places": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 120,
-          "description": "How many places to load, 1 to 120, and the most returned. Fewer come back when Google ends the list sooner. Default 20."
+          "maximum": 20,
+          "description": "How many of the page's places to return, 1 to 20. Default 20. The price is the same, and next_cursor still opens the next page of 20."
         }
       },
       "required": [
@@ -734,7 +746,7 @@
     "api": "google-maps",
     "path": "/v1/google-maps/area",
     "title": "Google Maps: Area Search",
-    "description": "Every place for a Maps query in a square around a point, past the 120 one search lists.\n\nUse to cover a whole area beyond the 120 places one Maps search lists: searches a square around a point as a grid and returns each place once.\n\nSearches a square around latitude and longitude, radius_km to each side, as a grid of Maps searches, and returns each place inside the square once. The square is searched first; a part whose list was full is split into four and searched again closer in, twice at most, so a call searches 1 to 21 map tiles. A sparse area is one tile. Put only the category in q (dentist, not dentist in Chicago): a q that names a place searches that place from every tile. Phone and website come with most places. tiles says how many tiles were searched and how many did not load.\n\nOne tile takes a few seconds; a dense square, up to 21 tiles in three rounds, takes longer.\n\nBilled per map tile searched, 1 to 21; a tile that did not load is free.\n\nReturns area {north, south, east, west}, tiles {searched, failed}, count, total_results (null), results[] (as Places: position, title, place_id, data_id, cid, latitude, longitude, rating, reviews_count, category, price, address, open_state, phone, website, description, wheelchair_accessible, action_links[], thumbnail, sponsored, url; action_links and sponsored can be null), next_cursor (null).\n\nCosts $6.00 per 1,000 tiles, from the prepaid balance; errors are free. Takes 2–20 s, 150 s limit.",
+    "description": "Every place for a Maps query in a square around a point, past what one search lists.\n\nUse to cover a whole area beyond what one Maps search lists: searches a square around a point as a grid and returns each place once.\n\nSearches a square around latitude and longitude, radius_km to each side, as a grid of Maps searches, and returns each place inside the square once. The square is searched first; a part whose list was full is split into four and searched again closer in, twice at most, so a call searches 1 to 21 map tiles. A sparse area is one tile. Put only the category in q (dentist, not dentist in Chicago): a q that names a place searches that place from every tile. Phone and website come with most places. tiles says how many tiles were searched and how many did not load.\n\nOne tile takes a few seconds; a dense square, up to 21 tiles in three rounds, takes longer.\n\nBilled per map tile searched, 1 to 21; a tile that did not load is free.\n\nReturns area {north, south, east, west}, tiles {searched, failed}, count, total_results (null), results[] (as Places: position, title, place_id, data_id, cid, latitude, longitude, rating, reviews_count, category, categories[], price, address, neighborhood, street, city, state, postal_code, country_code, timezone, permanently_closed, open_state, hours[], phone, phone_e164, website, description, wheelchair_accessible, action_links[], thumbnail, sponsored, url; action_links and sponsored can be null), next_cursor (null).\n\nCosts $1.00 per 1,000 tiles, from the prepaid balance; errors are free. Takes 2–20 s, 150 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -784,7 +796,7 @@
     "api": "google-maps",
     "path": "/v1/google-maps/place",
     "title": "Google Maps: Place Details",
-    "description": "One business: address, phone, website, hours, rating histogram, and top reviews.\n\nUse for one business's full details (opening hours, rating histogram, top reviews, price) by place_id from google_maps_search, google_maps_area or any Google Places source.\n\nplace_id comes from a search result or any Google Places source. place.view is full or limited: the limited view has no review count, histogram, or reviews. reviews are up to five Google shows first, with their full text, the minute they were posted, and the owner's reply. review_topics is usually empty.\n\nReturns 404 not_found when Google Maps has no place with that id.\n\nReturns place: view, title, place_id, data_id, cid, latitude, longitude, rating, reviews_count, rating_distribution[{stars, reviews_count, percent}], category, price, address, located_in, plus_code, phone, phone_e164, website, hours[]{day, hours}, attributes[], wheelchair_accessible, review_topics[]{topic, mentions}, reviews[]{review_id, author, author_url, local_guide, author_reviews_count, rating, date_text, text, owner_response}, thumbnail, url.\n\nCosts $5.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 60 s limit.",
+    "description": "One business: address, phone, website, hours, rating histogram, and top reviews.\n\nUse for one business's full details (opening hours, rating histogram, top reviews) by place_id from google_maps_search, google_maps_area or any Google Places source.\n\nplace_id comes from a search result or any Google Places source. place.view is full or limited: the limited view has no review count, histogram, or reviews. reviews are up to five Google shows first, with their full text, the minute they were posted, and the owner's reply. review_topics is usually empty.\n\nReturns 404 not_found when Google Maps has no place with that id.\n\nReturns place: view, title, place_id, data_id, cid, latitude, longitude, rating, reviews_count, rating_distribution[{stars, reviews_count, percent}], category, categories[], price, address, neighborhood, street, city, state, postal_code, country_code, timezone, permanently_closed, located_in, plus_code, phone, phone_e164, website, hours[]{day, hours}, attributes[], wheelchair_accessible, review_topics[]{topic, mentions}, reviews[]{review_id, author, author_url, local_guide, author_reviews_count, rating, date_text, text, owner_response}, thumbnail, url.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -812,7 +824,7 @@
     "api": "google-maps",
     "path": "/v1/google-maps/contacts",
     "title": "Google Maps: Leads",
-    "description": "Businesses from a Maps search with the emails, phones, and social profiles their websites publish.\n\nUse to build a lead list in one call: businesses for a Maps query with the emails, phones and social profiles their websites publish.\n\nSearches Maps for q in location and returns up to 20 places, each with its listing (title, place_id, coordinates, rating, category, address, phone, website) and what its website publishes: emails, other phone numbers, and links to its Facebook, Instagram, LinkedIn, X, TikTok, and YouTube. A place whose website lists no email still comes, with emails empty.\n\nTakes 5 to 15 s. A website that has not answered within 20 s comes back with empty emails, phones, and social.\n\nReturns count, total_results (null), results[]: position, title, place_id, cid, latitude, longitude, rating, reviews_count, category, categories[], address, phone, website, domain, emails[], phones[], social[] {network, url}, url; next_cursor (null).\n\nCosts $12.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 5–15 s, 75 s limit.",
+    "description": "Businesses from a Maps search with the emails, phones, and social profiles their websites publish.\n\nUse to build a lead list in one call: businesses for a Maps query with the emails, phones and social profiles their websites publish.\n\nSearches Maps for q in location and returns up to 20 places, each with its listing (title, place_id, coordinates, rating, category, address, phone, website) and what its website publishes: emails, other phone numbers, and links to its Facebook, Instagram, LinkedIn, X, TikTok, and YouTube. A place whose website lists no email still comes, with emails empty.\n\nTakes 5 to 15 s. A website that has not answered within 20 s comes back with empty emails, phones, and social.\n\nReturns count, total_results (null), results[]: position, title, place_id, cid, latitude, longitude, rating, reviews_count, category, categories[], address, phone, website, domain, emails[], phones[], social[] {network, url}, url; next_cursor (null).\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 5–15 s, 75 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -905,7 +917,7 @@
     "api": "google-ai-overview",
     "path": "/v1/google-ai-overview",
     "title": "Google AI Overview: AI Overviews",
-    "description": "The AI Overview of one Google search, and the sources it cites, or null when Google shows none.\n\nUse to see the AI Overview Google shows above the results for a search, and the sources it cites; null when Google shows none.\n\nSearches Google and reads the AI Overview above the results, the part behind Show more included. Google shows one on some searches only, so answer is null on the rest; that is a successful, billed request. Product cards are not counted as sources.\n\nReturns answer (or null): text, citations[] {position, title, url, domain}.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 10–35 s, 75 s limit.",
+    "description": "The AI Overview of one Google search, and the sources it cites, or null when Google shows none.\n\nUse to see the AI Overview Google shows above the results for a search, and the sources it cites; null when Google shows none.\n\nSearches Google and reads the AI Overview above the results, the part behind Show more included. Google shows one on some searches only, so answer is null on the rest; that is a successful, billed request. Product cards are not counted as sources.\n\nReturns answer (or null): text, citations[] {position, title, url, domain}.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 10–35 s, 75 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -934,7 +946,7 @@
     "api": "google-ai-mode",
     "path": "/v1/google-ai-mode",
     "title": "Google AI Mode: Answers",
-    "description": "Google AI Mode's answer to one question, and the sources it cites.\n\nUse to see what Google's AI Mode answers to a question, and the sources it cites.\n\nAsks the question in Google's AI Mode tab. Product cards, a product's name linked to some page that mentions it, are not counted as sources.\n\nReturns answer: text, citations[] {position, title, url, domain}.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 10–40 s, 85 s limit.",
+    "description": "Google AI Mode's answer to one question, and the sources it cites.\n\nUse to see what Google's AI Mode answers to a question, and the sources it cites.\n\nAsks the question in Google's AI Mode tab. Product cards, a product's name linked to some page that mentions it, are not counted as sources.\n\nReturns answer: text, citations[] {position, title, url, domain}.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 10–40 s, 85 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -963,7 +975,7 @@
     "api": "youtube",
     "path": "/v1/youtube/search",
     "title": "YouTube: Video Search",
-    "description": "YouTube search results: videos, channels, or playlists.\n\nUse to find YouTube videos, channels or playlists by keyword. Gives the video_id the other YouTube tools take.\n\nOne page of YouTube search results, about 20 at a time, with the filters of YouTube’s own filter menu. type picks videos (the default), channels, playlists, or all, which mixes them as YouTube’s own results page does. sort_by orders by relevance or popularity; upload_date and duration narrow the videos. next_cursor, sent back as cursor, opens the next page with the same filters.\n\nYouTube no longer sorts by upload date or rating, so neither is offered. For the newest videos, set upload_date to today or week.\n\nReturns results[], each with a type. A video: video_id, title, url, thumbnail, duration, duration_seconds, views, published, snippet, live, channel. A channel: channel_id, name, handle, url, thumbnail, description, subscribers, verified. A playlist: playlist_id, title, url, thumbnail, videos_count, channel. total_results is YouTube’s estimate.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 40 s limit.",
+    "description": "YouTube search results: videos, channels, or playlists.\n\nUse to find YouTube videos, channels or playlists by keyword. Gives the video_id the other YouTube tools take.\n\nOne page of YouTube search results, about 20 at a time, with the filters of YouTube’s own filter menu. type picks videos (the default), channels, playlists, or all, which mixes them as YouTube’s own results page does. sort_by orders by relevance or popularity; upload_date and duration narrow the videos. next_cursor, sent back as cursor, opens the next page with the same filters.\n\nYouTube no longer sorts by upload date or rating, so neither is offered. For the newest videos, set upload_date to today or week.\n\nReturns results[], each with a type. A video: video_id, title, url, thumbnail, duration, duration_seconds, views, published, snippet, live, channel. A channel: channel_id, name, handle, url, thumbnail, description, subscribers, verified. A playlist: playlist_id, title, url, thumbnail, videos_count, channel. total_results is YouTube’s estimate.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 40 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1031,7 +1043,7 @@
     "api": "youtube",
     "path": "/v1/youtube/video",
     "title": "YouTube: Video Details",
-    "description": "One YouTube video’s details and counts.\n\nUse for one YouTube video's title, description, views, likes and publish date, by video_id or link.\n\nA public video’s title, description, length, views, likes, publish time, category, keywords, and channel with its subscriber count. video_id takes an id or any YouTube link to the video.\n\nReturns video: video_id, title, url, description, duration, duration_seconds, views, likes, comments_count, published_at, category, keywords[], thumbnail, live, family_safe, unlisted, channel {channel_id, name, handle, url, verified, subscribers}.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 40 s limit.",
+    "description": "One YouTube video’s details and counts.\n\nUse for one YouTube video's title, description, views, likes and publish date, by video_id or link.\n\nA public video’s title, description, length, views, likes, publish time, category, keywords, and channel with its subscriber count. video_id takes an id or any YouTube link to the video.\n\nReturns video: video_id, title, url, description, duration, duration_seconds, views, likes, comments_count, published_at, category, keywords[], thumbnail, live, family_safe, unlisted, channel {channel_id, name, handle, url, verified, subscribers}.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 40 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1054,7 +1066,7 @@
     "api": "youtube",
     "path": "/v1/youtube/channel",
     "title": "YouTube: Channel Videos",
-    "description": "A YouTube channel’s profile and its videos, newest first.\n\nUse for a YouTube channel's profile and its videos, newest first, by handle, id or link.\n\nThe channel’s name, handle, description, subscribers, and video count, with its videos 30 at a time, newest first. channel takes an @handle, a channel id starting with UC, or a link to the channel. next_cursor opens the next 30 videos; a continued page carries videos only, with channel null.\n\nReturns channel: channel_id, name, handle, url, description, subscribers, videos_count, avatar, banner, keywords, family_safe, rss_url. results[]: position, video_id, title, url, thumbnail, duration, duration_seconds, views, published.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 40 s limit.",
+    "description": "A YouTube channel’s profile and its videos, newest first.\n\nUse for a YouTube channel's profile and its videos, newest first, by handle, id or link.\n\nThe channel’s name, handle, description, subscribers, and video count, with its videos 30 at a time, newest first. channel takes an @handle, a channel id starting with UC, or a link to the channel. next_cursor opens the next 30 videos; a continued page carries videos only, with channel null.\n\nReturns channel: channel_id, name, handle, url, description, subscribers, videos_count, avatar, banner, keywords, family_safe, rss_url. results[]: position, video_id, title, url, thumbnail, duration, duration_seconds, views, published.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 40 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1087,7 +1099,7 @@
     "api": "youtube",
     "path": "/v1/youtube/comments",
     "title": "YouTube: Comments",
-    "description": "A YouTube video’s comments, 20 at a time.\n\nUse for a YouTube video's comments, 20 a page, by video_id or link.\n\nTop-level comments on a public video, 20 at a time, by YouTube’s top order or newest first. Each carries its text, likes, reply count, and author. next_cursor opens the next 20. A video with comments turned off returns 404.\n\nReturns results[]: position, comment_id, text, published, likes, replies_count, author {channel_id, name, verified, creator}. total_results is the video’s comment count, replies included.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–15 s, 40 s limit.",
+    "description": "A YouTube video’s comments, 20 at a time.\n\nUse for a YouTube video's comments, 20 a page, by video_id or link.\n\nTop-level comments on a public video, 20 at a time, by YouTube’s top order or newest first. Each carries its text, likes, reply count, and author. next_cursor opens the next 20. A video with comments turned off returns 404.\n\nReturns results[]: position, comment_id, text, published, likes, replies_count, author {channel_id, name, verified, creator}. total_results is the video’s comment count, replies included.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–15 s, 40 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1125,7 +1137,7 @@
     "api": "youtube",
     "path": "/v1/youtube/transcript",
     "title": "YouTube: Transcripts",
-    "description": "One YouTube video’s transcript.\n\nUse for what is said in a YouTube video (its transcript), such as to summarise or quote it, by video_id or link.\n\nvideo_id takes an 11-character id or any watch, shorts, embed, live, or youtu.be link. Without language, English is returned when the video has it, else its first uploaded track. A language such as pt matches a regional track such as pt-BR.\n\nReturns transcript: language, kind (manual for the uploader’s captions, auto for YouTube’s), text, segments[] {start_ms, duration_ms, text}.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–10 s, 50 s limit.",
+    "description": "One YouTube video’s transcript.\n\nUse for what is said in a YouTube video (its transcript), such as to summarise or quote it, by video_id or link.\n\nvideo_id takes an 11-character id or any watch, shorts, embed, live, or youtu.be link. Without language, English is returned when the video has it, else its first uploaded track. A language such as pt matches a regional track such as pt-BR.\n\nReturns transcript: language, kind (manual for the uploader’s captions, auto for YouTube’s), text, segments[] {start_ms, duration_ms, text}.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–10 s, 50 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1153,7 +1165,7 @@
     "api": "tiktok",
     "path": "/v1/tiktok/video",
     "title": "TikTok: Videos",
-    "description": "One public TikTok post: a video or a photo post.\n\nUse for one TikTok post's stats, caption, music and author, by its link or id.\n\nvideo_id takes the post id or a tiktok.com/@user/video/ or /photo/ link. Share links (vm.tiktok.com, tiktok.com/t/) hide the id: open one and pass the address it lands on. Counts are as the post page shows them, which rounds large numbers (35,200 likes). A post that is gone or never existed returns 404.\n\nReturns video: video_id, url, type (video or photo), description, published_at, duration_ms, cover, images[], hashtags[], mentions[], language, country, is_ad, ai_generated, views_count, likes_count, comments_count, shares_count, saves_count, reposts_count, author {user_id, username, nickname, verified, avatar, url, followers_count, likes_count, videos_count}, music {music_id, title, author, original, duration_ms}.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 40 s limit.",
+    "description": "One public TikTok post: a video or a photo post.\n\nUse for one TikTok post's stats, caption, music and author, by its link or id.\n\nvideo_id takes the post id or a tiktok.com/@user/video/ or /photo/ link. Share links (vm.tiktok.com, tiktok.com/t/) hide the id: open one and pass the address it lands on. Counts are as the post page shows them, which rounds large numbers (35,200 likes). A post that is gone or never existed returns 404.\n\nReturns video: video_id, url, type (video or photo), description, published_at, duration_ms, cover, images[], hashtags[], mentions[], language, country, is_ad, ai_generated, views_count, likes_count, comments_count, shares_count, saves_count, reposts_count, author {user_id, username, nickname, verified, avatar, url, followers_count, likes_count, videos_count}, music {music_id, title, author, original, duration_ms}.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 40 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1176,7 +1188,7 @@
     "api": "tiktok",
     "path": "/v1/tiktok/profile",
     "title": "TikTok: Profiles",
-    "description": "One public TikTok account.\n\nUse for one TikTok account's followers, likes, bio and verification, by username or link. For its posts, use tiktok_videos.\n\nusername takes a name, @name, or a tiktok.com/@name link. Counts are exact. The account’s posts are the Videos endpoint. An account that is gone, banned, or never existed returns 404.\n\nReturns profile: user_id, sec_uid, username, nickname, url, bio, bio_link, avatar, verified, private, organization, language, created_at, followers_count, following_count, likes_count, videos_count.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–7 s, 40 s limit.",
+    "description": "One public TikTok account.\n\nUse for one TikTok account's followers, likes, bio and verification, by username or link. For its posts, use tiktok_videos.\n\nusername takes a name, @name, or a tiktok.com/@name link. Counts are exact. The account’s posts are the Videos endpoint. An account that is gone, banned, or never existed returns 404.\n\nReturns profile: user_id, sec_uid, username, nickname, url, bio, bio_link, avatar, verified, private, organization, language, created_at, followers_count, following_count, likes_count, videos_count.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–7 s, 40 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1199,7 +1211,7 @@
     "api": "tiktok",
     "path": "/v1/tiktok/videos",
     "title": "TikTok: Profile Videos",
-    "description": "A public account’s recent posts, with the profile.\n\nUse for a TikTok account's recent posts with their stats, by username.\n\nusername takes a name, @name, or a tiktok.com/@name link. One request returns the account’s posts, newest first: all of a small account’s, about the 100 most recent of a large one. A pinned post stands at its own date. It takes 10 to 25 seconds, because the posts are read a few at a time; newer_than with a recent date makes it faster. There is no next page. A private account returns its profile and no posts.\n\nReturns profile (as the Profile endpoint returns it), count, total_results, results[], next_cursor. results[]: position, video_id, url, type (video or photo), description, published_at, duration_ms, cover, images[], hashtags[], mentions[], language, country, is_ad, ai_generated, views_count, likes_count, comments_count, shares_count, saves_count, reposts_count, author {user_id, username, nickname, verified, avatar, url, followers_count, likes_count, videos_count}, music {music_id, title, author, original, duration_ms}.\n\nCosts $2.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 10–25 s, 60 s limit.",
+    "description": "A public account’s recent posts, with the profile.\n\nUse for a TikTok account's recent posts with their stats, by username.\n\nusername takes a name, @name, or a tiktok.com/@name link. One request returns the account’s posts, newest first: all of a small account’s, about the 100 most recent of a large one. A pinned post stands at its own date. It takes 10 to 25 seconds, because the posts are read a few at a time; newer_than with a recent date makes it faster. There is no next page. A private account returns its profile and no posts.\n\nReturns profile (as the Profile endpoint returns it), count, total_results, results[], next_cursor. results[]: position, video_id, url, type (video or photo), description, published_at, duration_ms, cover, images[], hashtags[], mentions[], language, country, is_ad, ai_generated, views_count, likes_count, comments_count, shares_count, saves_count, reposts_count, author {user_id, username, nickname, verified, avatar, url, followers_count, likes_count, videos_count}, music {music_id, title, author, original, duration_ms}.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 10–25 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1226,7 +1238,7 @@
     "api": "tiktok",
     "path": "/v1/tiktok/hashtag",
     "title": "TikTok: Hashtag Videos",
-    "description": "A hashtag’s posts, with its view and post counts.\n\nUse for a TikTok hashtag's posts and its total views and post count.\n\nhashtag takes a name, #name, or a tiktok.com/tag/ link. One request returns the posts TikTok shows on the hashtag page: about 100 to 120, in TikTok’s own order, which favours popular posts. It takes 5 to 15 seconds. There is no next page. A hashtag nobody has used returns 404.\n\nReturns hashtag {hashtag_id, name, url, description, videos_count, views_count}, count, total_results, results[], next_cursor. results[]: position, video_id, url, type (video or photo), description, published_at, duration_ms, cover, images[], hashtags[], mentions[], language, country, is_ad, ai_generated, views_count, likes_count, comments_count, shares_count, saves_count, reposts_count, author {user_id, username, nickname, verified, avatar, url, followers_count, likes_count, videos_count}, music {music_id, title, author, original, duration_ms}.\n\nCosts $2.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 4–15 s, 60 s limit.",
+    "description": "A hashtag’s posts, with its view and post counts.\n\nUse for a TikTok hashtag's posts and its total views and post count.\n\nhashtag takes a name, #name, or a tiktok.com/tag/ link. One request returns the posts TikTok shows on the hashtag page: about 100 to 120, in TikTok’s own order, which favours popular posts. It takes 5 to 15 seconds. There is no next page. A hashtag nobody has used returns 404.\n\nReturns hashtag {hashtag_id, name, url, description, videos_count, views_count}, count, total_results, results[], next_cursor. results[]: position, video_id, url, type (video or photo), description, published_at, duration_ms, cover, images[], hashtags[], mentions[], language, country, is_ad, ai_generated, views_count, likes_count, comments_count, shares_count, saves_count, reposts_count, author {user_id, username, nickname, verified, avatar, url, followers_count, likes_count, videos_count}, music {music_id, title, author, original, duration_ms}.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 4–15 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1249,7 +1261,7 @@
     "api": "tiktok",
     "path": "/v1/tiktok/search",
     "title": "TikTok: Search",
-    "description": "TikTok videos that match a keyword, with views, likes, and their authors.\n\nUse to find TikTok videos about a keyword or topic.\n\nOne page of up to 20 videos matching q, by relevance, most liked, or newest. Each video is shaped as a Video result: its description, counts as they are now, cover, sound, and author. The videos are ones search engines have indexed, so very new ones can be missing, and a search ends after about 100. sort orders the videos found, likes within each page. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, video_id, url, type (video or photo), description, published_at, duration_ms, cover, images[], hashtags[], mentions[], language, country, is_ad, ai_generated, views_count, likes_count, comments_count, shares_count, saves_count, reposts_count, author {user_id, username, nickname, verified, avatar, url, followers_count, likes_count, videos_count}, music {music_id, title, author, original, duration_ms}\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 4–10 s, 60 s limit.",
+    "description": "TikTok videos that match a keyword, with views, likes, and their authors.\n\nUse to find TikTok videos about a keyword or topic.\n\nOne page of up to 20 videos matching q, by relevance, most liked, or newest. Each video is shaped as a Video result: its description, counts as they are now, cover, sound, and author. The videos are ones search engines have indexed, so very new ones can be missing, and a search ends after about 100. sort orders the videos found, likes within each page. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, video_id, url, type (video or photo), description, published_at, duration_ms, cover, images[], hashtags[], mentions[], language, country, is_ad, ai_generated, views_count, likes_count, comments_count, shares_count, saves_count, reposts_count, author {user_id, username, nickname, verified, avatar, url, followers_count, likes_count, videos_count}, music {music_id, title, author, original, duration_ms}\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 4–10 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1288,7 +1300,7 @@
     "api": "tiktok",
     "path": "/v1/tiktok/comments",
     "title": "TikTok: Comments",
-    "description": "A TikTok video's comments, with their authors, likes, and reply counts.\n\nUse for a TikTok video's comments, about 50 a page, by video_id or link.\n\nOne page of about 50 comments on a video, with each comment's author, likes, and how many replies it has. A video with no comments returns an empty list. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, comment_id, text, published_at, likes_count, replies_count, author {user_id, username, nickname, avatar, url}.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–8 s, 60 s limit.",
+    "description": "A TikTok video's comments, with their authors, likes, and reply counts.\n\nUse for a TikTok video's comments, about 50 a page, by video_id or link.\n\nOne page of about 50 comments on a video, with each comment's author, likes, and how many replies it has. A video with no comments returns an empty list. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, comment_id, text, published_at, likes_count, replies_count, author {user_id, username, nickname, avatar, url}.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–8 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1317,7 +1329,7 @@
     "api": "instagram",
     "path": "/v1/instagram/post",
     "title": "Instagram: Posts",
-    "description": "One public Instagram post: a photo, video, reel, or carousel.\n\nUse for one Instagram post or reel (caption, likes, comments count, media), by its link or shortcode.\n\nshortcode takes the code in a post's link, such as DeTUk4sDSp-, or the link itself: /p/, /reel/, and /tv/ links all work. A post that is gone, never existed, or is not public returns 404.\n\nReturns post: shortcode, post_id, url, type (photo, video, reel, or carousel), caption, caption_edited, alt_text, hashtags[], mentions[], published_at, duration_ms, cover, media[] {type, image, video_url, width, height, duration_ms}, likes_count, comments_count, author {user_id, username, full_name, verified, url, private, avatar}, coauthors[], tagged_users[], audio {audio_id, title, artist}, latest_comments[] {comment_id, text, published_at, likes_count, author}.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 40 s limit.",
+    "description": "One public Instagram post: a photo, video, reel, or carousel.\n\nUse for one Instagram post or reel (caption, likes, comments count, media), by its link or shortcode.\n\nshortcode takes the code in a post's link, such as DeTUk4sDSp-, or the link itself: /p/, /reel/, and /tv/ links all work. A post that is gone, never existed, or is not public returns 404.\n\nReturns post: shortcode, post_id, url, type (photo, video, reel, or carousel), caption, caption_edited, alt_text, hashtags[], mentions[], published_at, duration_ms, cover, media[] {type, image, video_url, width, height, duration_ms}, likes_count, comments_count, author {user_id, username, full_name, verified, url, private, avatar}, coauthors[], tagged_users[], audio {audio_id, title, artist}, latest_comments[] {comment_id, text, published_at, likes_count, author}.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 40 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1340,7 +1352,7 @@
     "api": "instagram",
     "path": "/v1/instagram/profile",
     "title": "Instagram: Profiles",
-    "description": "One public Instagram account, personal, creator, or business.\n\nUse for one Instagram account's followers, bio, category and links, by username or link. For its posts, use instagram_posts or instagram_reels.\n\nusername takes a name, @name, or an instagram.com profile link. Follower and following counts are exact; the post count is as Instagram shows it, exact below 10,000 and rounded above (32K). An account that is gone or never existed returns 404.\n\nReturns profile: user_id, username, full_name, url, bio, links[] {title, url}, avatar, verified, private, followers_count, following_count, posts_count, highlights[] {highlight_id, title, cover}, latest_posts[] {shortcode, url, type, caption, alt_text, cover, author_username}.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 40 s limit.",
+    "description": "One public Instagram account, personal, creator, or business.\n\nUse for one Instagram account's followers, bio, category and links, by username or link. For its posts, use instagram_posts or instagram_reels.\n\nusername takes a name, @name, or an instagram.com profile link. Follower and following counts are exact; the post count is as Instagram shows it, exact below 10,000 and rounded above (32K). An account that is gone or never existed returns 404.\n\nReturns profile: user_id, username, full_name, url, bio, links[] {title, url}, avatar, verified, private, followers_count, following_count, posts_count, highlights[] {highlight_id, title, cover}, latest_posts[] {shortcode, url, type, caption, alt_text, cover, author_username}.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 40 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1386,7 +1398,7 @@
     "api": "instagram",
     "path": "/v1/instagram/posts",
     "title": "Instagram: Account Posts",
-    "description": "An account's newest twelve posts, each with its likes, comments, date, and media.\n\nUse for an Instagram account's newest twelve posts with their likes and comments, by username.\n\nusername takes a name, @name, or an instagram.com profile link. Each post comes back as Post returns it: likes, comment count, caption, date, every photo and video, coauthors, tagged accounts, and its newest comments. Instagram's account page lists no more than the newest twelve posts, pinned posts first, so there is no next page. A post that fails to load is left out. An account that is gone or never existed returns 404; a private account returns its profile and no posts.\n\nReturns profile {user_id, username, full_name, url, bio, links[], avatar, verified, private, followers_count, following_count, posts_count}, count, total_results, results[] {position, and every field of Post's post}, next_cursor.\n\nCosts $6.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 5–18 s, 75 s limit.",
+    "description": "An account's newest twelve posts, each with its likes, comments, date, and media.\n\nUse for an Instagram account's newest twelve posts with their likes and comments, by username.\n\nusername takes a name, @name, or an instagram.com profile link. Each post comes back as Post returns it: likes, comment count, caption, date, every photo and video, coauthors, tagged accounts, and its newest comments. Instagram's account page lists no more than the newest twelve posts, pinned posts first, so there is no next page. A post that fails to load is left out. An account that is gone or never existed returns 404; a private account returns its profile and no posts.\n\nReturns profile {user_id, username, full_name, url, bio, links[], avatar, verified, private, followers_count, following_count, posts_count}, count, total_results, results[] {position, and every field of Post's post}, next_cursor.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 5–18 s, 75 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1440,7 +1452,7 @@
     "api": "instagram",
     "path": "/v1/instagram/comments",
     "title": "Instagram: Comments",
-    "description": "An Instagram post's or reel's comments, with their authors, likes, and reply counts.\n\nUse for the comments on an Instagram post or reel, by its link or shortcode.\n\nOne page of about 15 to 25 comments on a post or reel, with each comment's author, likes, and, when Instagram shows it, how many replies it has. A post with no comments returns an empty list. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, comment_id, text, published_at, likes_count, replies_count, author {user_id, username, full_name, verified, avatar, url}.\n\nCosts $1.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
+    "description": "An Instagram post's or reel's comments, with their authors, likes, and reply counts.\n\nUse for the comments on an Instagram post or reel, by its link or shortcode.\n\nOne page of about 15 to 25 comments on a post or reel, with each comment's author, likes, and, when Instagram shows it, how many replies it has. A post with no comments returns an empty list. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, comment_id, text, published_at, likes_count, replies_count, author {user_id, username, full_name, verified, avatar, url}.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1469,7 +1481,7 @@
     "api": "instagram",
     "path": "/v1/instagram/search",
     "title": "Instagram: Reels Search",
-    "description": "Instagram reels that match a keyword, with likes, comments, and the video file.\n\nUse to find Instagram reels about a keyword or topic.\n\nOne page of up to 24 reels matching q: each reel's caption, cover, video file, likes, comments, length, location, and author, and its plays where Instagram shows them. For a keyword Instagram has no public results for, the reels are ones search engines have indexed, and their plays are null. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, shortcode, post_id, url, type, caption, hashtags, published_at, duration_ms, cover, video_url, plays_count, likes_count, comments_count, shares_count, location, author, audio.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 6–15 s, 60 s limit.",
+    "description": "Instagram reels that match a keyword, with likes, comments, and the video file.\n\nUse to find Instagram reels about a keyword or topic.\n\nOne page of up to 10 reels matching q: each reel's caption, cover, video file, likes, comments, length, location, and author, and its plays where Instagram shows them. For a keyword Instagram has no public results for, the reels are ones search engines have indexed, and their plays are null. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, shortcode, post_id, url, type, caption, hashtags, published_at, duration_ms, cover, video_url, plays_count, likes_count, comments_count, shares_count, location, author, audio.\n\nCosts $1.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 6–15 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1521,7 +1533,7 @@
     "api": "facebook",
     "path": "/v1/facebook/posts",
     "title": "Facebook: Posts",
-    "description": "A Facebook Page's or profile's posts, newest first, with reactions, comments, and shares.\n\nUse for a Facebook Page's posts, newest first, with reactions, comments and shares.\n\npage takes the same username, id, or link as Pages. Each request returns about ten posts, newest first; send next_cursor back as cursor for the ten before them. Reaction, comment, and share counts are exact. Photos and videos come with their links, which Facebook signs and which stop working after a few days. Comments returns a post's top comments.\n\nReturns page {profile_id, name, url}, count, results[] {position, post_id, url, text, published_at, media[] {type, image, video_url, width, height}, media_count, link {url, title}, reactions_count, top_reactions[] {name, count}, comments_count, shares_count, video_views_count, author {profile_id, name, url}, shared_post {post_id, url, text, media[], media_count, link, author}}, next_cursor.\n\nCosts $2.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 5–32 s, 60 s limit.",
+    "description": "A Facebook Page's or profile's posts, newest first, with reactions, comments, and shares.\n\nUse for a Facebook Page's posts, newest first, with reactions, comments and shares.\n\npage takes the same username, id, or link as Pages. Each request returns about ten posts, newest first; send next_cursor back as cursor for the ten before them. Reaction, comment, and share counts are exact. Photos and videos come with their links, which Facebook signs and which stop working after a few days. Comments returns a post's top comments.\n\nReturns page {profile_id, name, url}, count, results[] {position, post_id, url, text, published_at, media[] {type, image, video_url, width, height}, media_count, link {url, title}, reactions_count, top_reactions[] {name, count}, comments_count, shares_count, video_views_count, author {profile_id, name, url}, shared_post {post_id, url, text, media[], media_count, link, author}}, next_cursor.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 5–32 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1554,7 +1566,7 @@
     "api": "facebook",
     "path": "/v1/facebook/comments",
     "title": "Facebook: Comments",
-    "description": "A public Facebook post's top comments, with their authors, likes, and replies.\n\nUse for the top comments on a Facebook post, by its link.\n\npost takes a link to a post or photo on a Page, a profile, or a public group: a /posts/ link as Posts returns it, a permalink.php or story.php link, or a photo link. A request returns the ten or so most relevant comments Facebook shows on the post page and no next_cursor; total_results is how many the post has. Replies are not read, only how many each comment has. Reels and videos are not supported. A post that does not exist, or is not public, returns 404.\n\nReturns post (shaped as a Posts result), count, total_results, results[] {position, comment_id, url, author {profile_id, name, url, avatar}, text, image, published_at, reactions_count, replies_count}, next_cursor (always null).\n\nCosts $1.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–8 s, 40 s limit.",
+    "description": "A public Facebook post's top comments, with their authors, likes, and replies.\n\nUse for the top comments on a Facebook post, by its link.\n\npost takes a link to a post or photo on a Page, a profile, or a public group: a /posts/ link as Posts returns it, a permalink.php or story.php link, or a photo link. A request returns the ten or so most relevant comments Facebook shows on the post page and no next_cursor; total_results is how many the post has. Replies are not read, only how many each comment has. Reels and videos are not supported. A post that does not exist, or is not public, returns 404.\n\nReturns post (shaped as a Posts result), count, total_results, results[] {position, comment_id, url, author {profile_id, name, url, avatar}, text, image, published_at, reactions_count, replies_count}, next_cursor (always null).\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–8 s, 40 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1577,7 +1589,7 @@
     "api": "facebook",
     "path": "/v1/facebook/post",
     "title": "Facebook: Post Details",
-    "description": "One Facebook post: text, media, reactions by type, comments, shares, and views.\n\nUse for one Facebook post's text, media and reactions by type, by its link.\n\npost takes a link to a post or photo, as Posts returns it in results[].url. The post comes back shaped as a Posts result: its text, photos and video, reaction counts by type, comment and share counts, and its author. A post that does not exist, or is not public, returns 404 and is not charged. Its comments are the Comments endpoint.\n\nReturns post: post_id, url, text, published_at, media, media_count, link, reactions_count, top_reactions, comments_count, shares_count, video_views_count, author, shared_post.\n\nCosts $1.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 60 s limit.",
+    "description": "One Facebook post: text, media, reactions by type, comments, shares, and views.\n\nUse for one Facebook post's text, media and reactions by type, by its link.\n\npost takes a link to a post or photo, as Posts returns it in results[].url. The post comes back shaped as a Posts result: its text, photos and video, reaction counts by type, comment and share counts, and its author. A post that does not exist, or is not public, returns 404 and is not charged. Its comments are the Comments endpoint.\n\nReturns post: post_id, url, text, published_at, media, media_count, link, reactions_count, top_reactions, comments_count, shares_count, video_views_count, author, shared_post.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1600,7 +1612,7 @@
     "api": "facebook",
     "path": "/v1/facebook/reels",
     "title": "Facebook: Reels",
-    "description": "A Facebook page's reels, newest first, with the video file, views, and duration.\n\nUse for a Facebook Page's reels with views and duration.\n\nOne page of about ten reels from a page or profile, newest first: each reel's caption, date, duration, cover image, video file, and views, likes, comments, and shares where Facebook shows them. A page with no reels returns an empty list. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, reel_id, url, text, published_at, duration_ms, cover, video_url, views_count, likes_count, comments_count, shares_count, author.\n\nCosts $2.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 2–10 s, 60 s limit.",
+    "description": "A Facebook page's reels, newest first, with the video file, views, and duration.\n\nUse for a Facebook Page's reels with views and duration.\n\nOne page of about ten reels from a page or profile, newest first: each reel's caption, date, duration, cover image, video file, and views, likes, comments, and shares where Facebook shows them. Where Facebook shows visitors no reels tab, as for NASA, the reels come from the page's Videos tab, which has no comment or share counts (null). A page with no reels returns an empty list. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, reel_id, url, text, published_at, duration_ms, cover, video_url, views_count, likes_count, comments_count, shares_count, author.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 2–10 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1629,7 +1641,7 @@
     "api": "linkedin",
     "path": "/v1/linkedin/profile",
     "title": "LinkedIn: Profiles",
-    "description": "A person's LinkedIn profile, with headline, experience, and education.\n\nUse for one person's LinkedIn profile (headline, about, experience, education), by profile link or id.\n\nOne profile: name, headline, about, location, photo, follower and connection counts, with the roles in experience[] (a current role has end_date null), education[], skills, certifications, and languages. For about one person in four LinkedIn hides the work history and school names: experience[] is then empty. Skills and certifications are empty where the profile shows none, and profile_id, verified, premium, and hiring are always null. Dates are as LinkedIn prints them, such as `Feb 2014` or `2000`. A profile that does not exist returns 404 and is not charged.\n\nReturns profile: profile_id, public_id, url, first_name, last_name, full_name, headline, about, location, city, state, country, country_code, photo, cover_image, followers_count, connections_count, verified, premium, influencer, creator, open_to_work, hiring, experience[], education[], skills, certifications[], languages.\n\nCosts $5.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 60 s limit.",
+    "description": "A person's LinkedIn profile, with headline, experience, and education.\n\nUse for one person's LinkedIn profile (headline, about, experience, education), by profile link or id.\n\nOne profile: name, headline, about, location, photo, follower and connection counts, with the roles in experience[] (a current role has end_date null), education[], skills, certifications, and languages. For about one person in four LinkedIn hides the work history and school names: experience[] is then empty. Skills and certifications are empty where the profile shows none, and profile_id, verified, premium, and hiring are always null. Dates are as LinkedIn prints them, such as `Feb 2014` or `2000`. A profile that does not exist returns 404 and is not charged.\n\nReturns profile: profile_id, public_id, url, first_name, last_name, full_name, headline, about, location, city, state, country, country_code, photo, cover_image, followers_count, connections_count, verified, premium, influencer, creator, open_to_work, hiring, experience[], education[], skills, certifications[], languages.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1652,7 +1664,7 @@
     "api": "linkedin",
     "path": "/v1/linkedin/company",
     "title": "LinkedIn: Companies",
-    "description": "A company's LinkedIn page: size, industry, headquarters, and followers.\n\nUse for a company's LinkedIn page: size, industry, headquarters, followers, by company link or id. Gives the company_id linkedin_jobs filters by.\n\nOne company page: name, tagline, description, website, industry, company type, the number of members who list it as their employer and the size band it states, followers, founding year, specialities, every address with the headquarters marked, and logo. verified and funding, from Crunchbase, are often null. company_id is the id Job Search filters by.\n\nReturns company: company_id, slug, url, name, tagline, description, website, industry, company_type, employees_count, employees_range, followers_count, founded_year, specialities, locations[], logo, verified, funding.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 60 s limit.",
+    "description": "A company's LinkedIn page: size, industry, headquarters, and followers.\n\nUse for a company's LinkedIn page: size, industry, headquarters, followers, by company link or id. Gives the company_id linkedin_jobs filters by.\n\nOne company page: name, tagline, description, website, industry, company type, the number of members who list it as their employer and the size band it states, followers, founding year, specialities, every address with the headquarters marked, and logo. verified and funding, from Crunchbase, are often null. company_id is the id Job Search filters by.\n\nReturns company: company_id, slug, url, name, tagline, description, website, industry, company_type, employees_count, employees_range, followers_count, founded_year, specialities, locations[], logo, verified, funding.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–6 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1675,7 +1687,7 @@
     "api": "linkedin",
     "path": "/v1/linkedin/job",
     "title": "LinkedIn: Job Details",
-    "description": "One LinkedIn job posting: full description, company, seniority, employment type, and applicants.\n\nUse for one LinkedIn job posting in full (description, salary, applicants), by job_id from linkedin_jobs.\n\nOne posting: title, full description, the hiring company with its logo and LinkedIn page, location, employment type, seniority, industries, applicants, the day it was posted, and whether it still takes applications. Salary, the employer's own application page, expiry, views, benefits, the hiring team, the company's size and website, and the location split into city, state, and country are usually null.\n\nReturns job: job_id, url, title, description, company, location, city, state, country, country_code, remote, workplace_type, employment_type, experience_level, industries, salary, applicants_count, views_count, posted_at, expires_at, status, apply_url, easy_apply, applicant_tracking_system, benefits, hiring_team[].\n\nCosts $5.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
+    "description": "One LinkedIn job posting: full description, company, seniority, employment type, and applicants.\n\nUse for one LinkedIn job posting in full (description, salary, applicants), by job_id from linkedin_jobs.\n\nOne posting: title, full description, the hiring company with its logo and LinkedIn page, location, employment type, seniority, industries, applicants, the day it was posted, and whether it still takes applications. Salary, the employer's own application page, expiry, views, benefits, the hiring team, the company's size and website, and the location split into city, state, and country are usually null.\n\nReturns job: job_id, url, title, description, company, location, city, state, country, country_code, remote, workplace_type, employment_type, experience_level, industries, salary, applicants_count, views_count, posted_at, expires_at, status, apply_url, easy_apply, applicant_tracking_system, benefits, hiring_team[].\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1698,7 +1710,7 @@
     "api": "linkedin",
     "path": "/v1/linkedin/jobs",
     "title": "LinkedIn: Job Search",
-    "description": "LinkedIn job search by keywords, location, date, type, seniority, and workplace.\n\nUse to search LinkedIn jobs by keywords, location, date, seniority and workplace. For Indeed or Glassdoor listings, use their job tools.\n\nOne page of 10 jobs, as LinkedIn ranks them, with title, company, location, and posting date. Filter by when it was posted, employment type, seniority, remote, hybrid or on-site, and a company's id from Companies. next_cursor, sent back as cursor, opens the next page. Job Details has the full posting.\n\nReturns results[]: position, job_id, url, title, company, company_url, logo, location, posted_at.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
+    "description": "LinkedIn job search by keywords, location, date, type, seniority, and workplace.\n\nUse to search LinkedIn jobs by keywords, location, date, seniority and workplace. For Indeed or Glassdoor listings, use their job tools.\n\nOne page of 10 jobs, as LinkedIn ranks them, with title, company, location, and posting date. Filter by when it was posted, employment type, seniority, remote, hybrid or on-site, and a company's id from Companies. next_cursor, sent back as cursor, opens the next page. Job Details has the full posting.\n\nReturns results[]: position, job_id, url, title, company, company_url, logo, location, posted_at.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1779,7 +1791,7 @@
     "api": "linkedin",
     "path": "/v1/linkedin/posts",
     "title": "LinkedIn: Post Search",
-    "description": "LinkedIn posts that match a search, with their authors, reactions, and comments.\n\nUse to find LinkedIn posts about a keyword or topic.\n\nOne page of up to 25 posts matching q, newest first, each with its author, text, reaction and comment counts. The posts are ones search engines have indexed, so very new or little-seen posts can be missing. posted narrows them to the last hour, day, week, month, or year. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, published_at, author {name, url, image}, reactions_count, comments_count.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 3–18 s, 60 s limit.",
+    "description": "LinkedIn posts that match a search, with their authors, reactions, and comments.\n\nUse to find LinkedIn posts about a keyword or topic.\n\nOne page of up to 10 posts matching q, newest first, each with its author, text, reaction and comment counts. Every word of q is in the post or its author's name, in one of its forms (hiring, hire); a page can hold fewer than 10. The posts are ones search engines have indexed, so very new or little-seen posts can be missing. posted narrows them to the last hour, day, week, month, or year. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, published_at, author {name, url, image}, reactions_count, comments_count.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 3–18 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1819,7 +1831,7 @@
     "api": "linkedin",
     "path": "/v1/linkedin/company-posts",
     "title": "LinkedIn: Company Posts",
-    "description": "A LinkedIn company page's posts, newest first.\n\nUse for a company's own LinkedIn posts, newest first.\n\nA company page's newest ten or so posts, with each post's text, date, author, and reaction and comment counts. Reposts name the original author. There is no next page. A company page that does not exist returns 404 and is not charged.\n\nReturns results[]: position, post_id, url, text, published_at, author {name, url, image}, reactions_count, comments_count.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
+    "description": "A LinkedIn company page's posts, newest first.\n\nUse for a company's own LinkedIn posts, newest first.\n\nA company page's newest ten or so posts, with each post's text, date, author, and reaction and comment counts. Reposts name the original author. There is no next page. A company page that does not exist returns 404 and is not charged.\n\nReturns results[]: position, post_id, url, text, published_at, author {name, url, image}, reactions_count, comments_count.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1842,7 +1854,7 @@
     "api": "reddit",
     "path": "/v1/reddit/search",
     "title": "Reddit: Search",
-    "description": "Posts from all of Reddit that match a search, with score and comment counts.\n\nUse to find what people say on Reddit about a product, brand or topic, across all of Reddit or one subreddit.\n\nOne page of posts matching q, searched as you wrote it (Reddit's spelling correction is off): about 20, each with its title, author, score, and comment count. The results do not show a post's text or link: send post_id to Posts for those. sort and time order and narrow them as Reddit's own search does. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, title, author, subreddit, published_at, score, comments_count, nsfw, and more; body and link_url are null in a search.\n\nCosts $2.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 2–8 s, 60 s limit.",
+    "description": "Posts from all of Reddit that match a search, with score and comment counts.\n\nUse to find what people say on Reddit about a product, brand or topic, across all of Reddit or one subreddit.\n\nOne page of posts matching q, searched as you wrote it (Reddit's spelling correction is off): about 20, each with its title, author, score, and comment count. The results do not show a post's text or link: send post_id to Posts for those. sort and time order and narrow them as Reddit's own search does. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, title, author, subreddit, published_at, score, comments_count, nsfw, and more; body and link_url are null in a search.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 2–8 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1900,7 +1912,7 @@
     "api": "reddit",
     "path": "/v1/reddit/subreddit",
     "title": "Reddit: Subreddit Posts",
-    "description": "A subreddit's hot, new, or top posts.\n\nUse for a subreddit's hot, new or top posts.\n\nOne page of about 25 posts from a subreddit, in the order you pick. With sort=top, time sets the window (today by default). A subreddit that does not exist returns 404 and is not charged. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, title, author, subreddit, published_at, score, upvote_ratio, comments_count, body, link_url, nsfw, locked, archived, and more.\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
+    "description": "A subreddit's hot, new, or top posts.\n\nUse for a subreddit's hot, new or top posts.\n\nOne page of about 25 posts from a subreddit, in the order you pick. With sort=top, time sets the window (today by default). A subreddit that does not exist returns 404 and is not charged. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, title, author, subreddit, published_at, score, upvote_ratio, comments_count, body, link_url, nsfw, locked, archived, and more.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1951,7 +1963,7 @@
     "api": "reddit",
     "path": "/v1/reddit/post",
     "title": "Reddit: Posts",
-    "description": "One Reddit post: title, text or link, score, upvote ratio, and comment count.\n\nUse for one Reddit post's text, score and comment count, by its link or id. For its discussion, use reddit_comments.\n\nOne post by its id or link, with when it was posted and edited, its score and upvote ratio, its text or the link it points to, its preview image, and whether it is NSFW, locked, or archived. Its comments are the Comments endpoint.\n\nReturns post: post_id, url, title, author, author_id, subreddit, published_at, edited_at, score, upvote_ratio, comments_count, body, link_url, domain, image, media, nsfw, locked, archived.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 60 s limit.",
+    "description": "One Reddit post: title, text or link, score, upvote ratio, and comment count.\n\nUse for one Reddit post's text, score and comment count, by its link or id. For its discussion, use reddit_comments.\n\nOne post by its id or link, with when it was posted and edited, its score and upvote ratio, its text or the link it points to, its preview image, and whether it is NSFW, locked, or archived. Its comments are the Comments endpoint.\n\nReturns post: post_id, url, title, author, author_id, subreddit, published_at, edited_at, score, upvote_ratio, comments_count, body, link_url, domain, image, media, nsfw, locked, archived.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1974,7 +1986,7 @@
     "api": "reddit",
     "path": "/v1/reddit/comments",
     "title": "Reddit: Comments",
-    "description": "A Reddit post's comments, with the thread kept.\n\nUse for the discussion under a Reddit post, threaded, by its link or id.\n\nOne page of comments in thread order, as Reddit shows them: 25 on the first page, up to about 100 on each later one, each top-level comment followed by its replies. Replies Reddit folds under \"more replies\" are left out. parent_id names the comment a reply answers, null for a reply to the post, so the tree can be rebuilt. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, comment_id, url, author, body, score, published_at, parent_id.\n\nCosts $1.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
+    "description": "A Reddit post's comments, with the thread kept.\n\nUse for the discussion under a Reddit post, threaded, by its link or id.\n\nOne page of comments in thread order, as Reddit shows them: 25 on the first page, up to about 100 on each later one, each top-level comment followed by its replies. Replies Reddit folds under \"more replies\" are left out. parent_id names the comment a reply answers, null for a reply to the post, so the tree can be rebuilt. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, comment_id, url, author, body, score, published_at, parent_id.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2003,7 +2015,7 @@
     "api": "twitter",
     "path": "/v1/twitter/search",
     "title": "X (Twitter): Search",
-    "description": "Posts on X that match a search, newest or top first, with their engagement.\n\nUse to find posts on X about a keyword, topic or hashtag, newest or top first. It finds indexed posts, not a live feed.\n\nOne page of up to 25 posts matching q, each with its counts as they are now. The posts are ones search engines have indexed, so very new or little-seen posts can be missing: it is not a live feed. q takes words, \"a phrase\", -word, from:NASA, lang:en, since:2026-01-01, until:2026-02-01, filter:replies, and -filter:replies; another operator returns 400. sort picks latest or top; media keeps photos or videos only. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, author, published_at, likes, reposts, replies, quotes, views, is_reply, media, and more.\n\nCosts $1.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 4–18 s, 60 s limit.",
+    "description": "Posts on X that match a search, newest or top first, with their engagement.\n\nUse to find posts on X about a keyword, topic or hashtag, newest or top first. It finds indexed posts, not a live feed.\n\nOne page of up to 25 posts matching q, each with its counts as they are now. Every word of q is in the post or its author's name, in one of its forms (hiring, hire); a page can hold fewer than 25. The posts are ones search engines have indexed, so very new or little-seen posts can be missing: it is not a live feed. q takes words, \"a phrase\", -word, from:NASA, lang:en, since:2026-01-01, until:2026-02-01, filter:replies, and -filter:replies; another operator returns 400. sort picks latest or top; media keeps photos or videos only. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, author, published_at, likes, reposts, replies, quotes, views, is_reply, media, and more.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 4–18 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2049,7 +2061,7 @@
     "api": "twitter",
     "path": "/v1/twitter/profile",
     "title": "X (Twitter): Profiles",
-    "description": "One X account: bio, followers, following, post count, and join date.\n\nUse for one X account's bio, followers and post count, by username.\n\nOne account by its username or link: its name, bio, location, website, pictures, join date, follower, following, post, and media counts, whether it is verified or private, and its pinned posts.\n\nReturns profile: user_id, username, url, name, bio, location, website, image, banner, joined_at, followers, following, posts_count, media_count, verified, private, pinned_post_ids.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 60 s limit.",
+    "description": "One X account: bio, followers, following, post count, and join date.\n\nUse for one X account's bio, followers and post count, by username.\n\nOne account by its username or link: its name, bio, location, website, pictures, join date, follower, following, post, and media counts, whether it is verified or private, and its pinned posts.\n\nReturns profile: user_id, username, url, name, bio, location, website, image, banner, joined_at, followers, following, posts_count, media_count, verified, private, pinned_post_ids.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2072,7 +2084,7 @@
     "api": "twitter",
     "path": "/v1/twitter/posts",
     "title": "X (Twitter): Account Posts",
-    "description": "An X account's posts, newest first, with their engagement.\n\nUse for what an X account posted recently, by username.\n\nOne page of about 20 of an account's posts, newest first, pinned posts marked. For some large accounts X shows only a pick of about 100 of their best posts: those come back in one page, newest first, with recent ones found through search added, and next_cursor is null. A protected account returns an empty list. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, published_at, likes, reposts, replies, quotes, bookmarks, views, pinned, media, and more.\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–8 s, 60 s limit.",
+    "description": "An X account's posts, newest first, with their engagement.\n\nUse for what an X account posted recently, by username.\n\nOne page of about 20 of an account's posts, newest first, pinned posts marked. For some large accounts X shows only a pick of about 100 of their best posts: those come back in one page, newest first, with recent ones found through search added, and next_cursor is null. A protected account returns an empty list. next_cursor, sent back as cursor, opens the next page.\n\nReturns results[]: position, post_id, url, text, published_at, likes, reposts, replies, quotes, bookmarks, views, pinned, media, and more.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–8 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2101,7 +2113,7 @@
     "api": "twitter",
     "path": "/v1/twitter/post",
     "title": "X (Twitter): Posts",
-    "description": "One X post: text, author, media, and likes, reposts, replies, quotes, bookmarks, and views.\n\nUse for one X post's text, media and engagement, by its link or id.\n\nOne post by its id or link, with its author, text, language, photos and video files, and every count X shows. Its replies are the Replies endpoint.\n\nReturns post: post_id, url, text, author, published_at, lang, likes, reposts, replies, quotes, bookmarks, views, is_reply, in_reply_to_id, conversation_id, media.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 60 s limit.",
+    "description": "One X post: text, author, media, and likes, reposts, replies, quotes, bookmarks, and views.\n\nUse for one X post's text, media and engagement, by its link or id.\n\nOne post by its id or link, with its author, text, language, photos and video files, and every count X shows. Its replies are the Replies endpoint.\n\nReturns post: post_id, url, text, author, published_at, lang, likes, reposts, replies, quotes, bookmarks, views, is_reply, in_reply_to_id, conversation_id, media.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2124,7 +2136,7 @@
     "api": "twitter",
     "path": "/v1/twitter/replies",
     "title": "X (Twitter): Replies",
-    "description": "The first replies to an X post, with their authors and engagement.\n\nUse for the first few replies to an X post.\n\nThe first few replies X shows under a post, in its order, each a post of its own with its author and counts. There is no next page: post.replies on Posts counts them all.\n\nReturns results[]: position, post_id, url, text, author, published_at, likes, reposts, replies, views, media, and more.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
+    "description": "The first replies to an X post, with their authors and engagement.\n\nUse for the first few replies to an X post.\n\nThe first few replies X shows under a post, in its order, each a post of its own with its author and counts. There is no next page: post.replies on Posts counts them all.\n\nReturns results[]: position, post_id, url, text, author, published_at, likes, reposts, replies, views, media, and more.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–5 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2147,7 +2159,7 @@
     "api": "twitter",
     "path": "/v1/twitter/users",
     "title": "X (Twitter): Account Search",
-    "description": "X accounts that match a name or keyword.\n\nUse to find X accounts by name or keyword, such as to get a username.\n\nOne page of accounts whose name, username, or bio matches q, each with its bio and counts. The accounts are ones search engines have indexed, so small ones can be missing. There is no next page.\n\nReturns results[]: position, user_id, username, url, name, bio, location, image, joined_at, followers, following, verified.\n\nCosts $1.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 3–12 s, 60 s limit.",
+    "description": "X accounts that match a name or keyword.\n\nUse to find X accounts by name or keyword, such as to get a username.\n\nOne page of accounts whose name, username, or bio matches q, each with its bio and counts. The accounts are ones search engines have indexed, so small ones can be missing. There is no next page.\n\nReturns results[]: position, user_id, username, url, name, bio, location, image, joined_at, followers, following, verified.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 3–12 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2170,7 +2182,7 @@
     "api": "google-ads",
     "path": "/v1/google-ads/ads",
     "title": "Google Ads Transparency: Ads",
-    "description": "An advertiser's or a domain's ads, with format, preview, and first and last shown dates.\n\nUse to see the ads an advertiser or domain runs on Google, with format and the dates shown. Advertiser ids come from google_ads_advertisers, or pass a domain.\n\nOne page of 40 ads from the Ads Transparency Center, the newest shown first as the Center lists them. advertiser_id takes an id from Advertisers or a link to the advertiser in the Center; domain takes the site the ads lead to, and finds every advertiser that runs ads for it. next_cursor, sent back as cursor, opens the next page.\n\nfrom and to go together and reach back one year: the Center filters dates no further. An ad counts when it was shown at some point in the range.\n\ntotal_results is the lower end of the Center's count, which it gives as a range (total_range).\n\nReturns results[]: creative_id, url, advertiser_id, advertiser_name, format, first_shown_at, last_shown_at, image, width, height, preview_url. total_results and total_range are the Center's count.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 40 s limit.",
+    "description": "An advertiser's or a domain's ads, with format, preview, and first and last shown dates.\n\nUse to see the ads an advertiser or domain runs on Google, with format and the dates shown. Advertiser ids come from google_ads_advertisers, or pass a domain.\n\nOne page of 40 ads from the Ads Transparency Center, the newest shown first as the Center lists them. advertiser_id takes an id from Advertisers or a link to the advertiser in the Center; domain takes the site the ads lead to, and finds every advertiser that runs ads for it. next_cursor, sent back as cursor, opens the next page.\n\nfrom and to go together and reach back one year: the Center filters dates no further. An ad counts when it was shown at some point in the range.\n\ntotal_results is the lower end of the Center's count, which it gives as a range (total_range).\n\nReturns results[]: creative_id, url, advertiser_id, advertiser_name, format, first_shown_at, last_shown_at, image, width, height, preview_url. total_results and total_range are the Center's count.\n\nCosts $0.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 40 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2247,7 +2259,7 @@
     "api": "meta-ads",
     "path": "/v1/facebook/ads",
     "title": "Meta Ad Library: Ads",
-    "description": "Ads in Meta's Ad Library, by keyword or by Page, in any country.\n\nUse to see the ads running in Meta's Ad Library by keyword or by Page, in any country, such as a competitor's current ads.\n\nSearches the Ad Library as its website does: query by keyword, page_id for one Page's ads (Facebook Pages returns a Page's page_id), or both. Each request returns about fifty ads; send next_cursor back as cursor for the next fifty. total_results is the Library's own count, which stops at 50,000 (50001 means more). Ads run on Facebook, Instagram, Messenger, Threads, and the Audience Network alike. ad_type=political searches political and issue ads, which carry who paid for them, spend, impressions, and reach; from and to keep the ads that ran in a date window.\n\nReturns count, total_results, results[] {position, ad_archive_id, url, active, started_at, ended_at, platforms[], format, versions_count, page {page_id, name, url, avatar, likes_count, categories[]}, title, body, caption, link_url, link_description, cta_text, cta_type, images[], videos[] {video_url, preview_image}, cards[] {title, body, link_url, cta_text, image, video_url}, categories[], paid_for_by, spend {text, lower, upper, currency}, impressions {text, lower, upper}, reach {text, lower, upper}}, next_cursor.\n\nCosts $1.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 5–14 s, 60 s limit.",
+    "description": "Ads in Meta's Ad Library, by keyword or by Page, in any country.\n\nUse to see the ads running in Meta's Ad Library by keyword or by Page, in any country, such as a competitor's current ads.\n\nSearches the Ad Library as its website does: query by keyword, page_id for one Page's ads (Facebook Pages returns a Page's page_id), or both. Each request returns about fifty ads; send next_cursor back as cursor for the next fifty. total_results is the Library's own count, which stops at 50,000 (50001 means more). Ads run on Facebook, Instagram, Messenger, Threads, and the Audience Network alike. ad_type=political searches political and issue ads, which carry who paid for them, spend, impressions, and reach; from and to keep the ads that ran in a date window.\n\nReturns count, total_results, results[] {position, ad_archive_id, url, active, started_at, ended_at, platforms[], format, versions_count, page {page_id, name, url, avatar, likes_count, categories[]}, title, body, caption, link_url, link_description, cta_text, cta_type, images[], videos[] {video_url, preview_image}, cards[] {title, body, link_url, cta_text, image, video_url}, categories[], paid_for_by, spend {text, lower, upper, currency}, impressions {text, lower, upper}, reach {text, lower, upper}}, next_cursor.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 5–14 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2332,7 +2344,7 @@
     "api": "glassdoor",
     "path": "/v1/glassdoor/jobs",
     "title": "Glassdoor: Jobs",
-    "description": "Live scrape of public Glassdoor job listings.\n\nUse to search Glassdoor job listings by keyword and location. Gives the job_id glassdoor_job takes.\n\nPublic job cards only. job_type, workplace_type, pay band, and skills come from Glassdoor’s embedded listing data. location uses locKeyword, not Glassdoor’s IL/IC slug.\n\nworkplace_type=remote adds remoteWorkType=1. page is 1 to 10; next_cursor opens the next page.\n\nReturns count, total_results, results[], next_cursor. results[]: position, job_id, title, company, location, workplace_type, job_type, salary_text, salary{min, max, median, currency, period, source}, rating, posted_age, snippet, skills[], employer_id, company_logo, easy_apply, url, apply_url.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–7 s, 90 s limit.",
+    "description": "Live scrape of public Glassdoor job listings.\n\nUse to search Glassdoor job listings by keyword and location. Gives the job_id glassdoor_job takes.\n\nPublic job cards only. job_type, workplace_type, pay band, and skills come from Glassdoor’s embedded listing data. location is matched to the first place Glassdoor suggests for it, and only jobs there are returned; one Glassdoor does not know returns 400 unknown_location. A search with no matches returns an empty list.\n\nworkplace_type=remote adds remoteWorkType=1. page is 1 to 10; next_cursor opens the next page.\n\nReturns count, total_results, results[], next_cursor. results[]: position, job_id, title, company, location, workplace_type, job_type, salary_text, salary{min, max, median, currency, period, source}, rating, posted_age, snippet, skills[], employer_id, company_logo, easy_apply, url, apply_url.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–7 s, 90 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2346,7 +2358,7 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 120,
-          "description": "City or region. Mapped to Glassdoor's `locKeyword`."
+          "description": "City, state or country, such as `Portland, OR`, `Texas` or `London, UK`. Matched to the first place Glassdoor suggests; `400 unknown_location` when it knows none. Omit to search the whole United States."
         },
         "workplace_type": {
           "type": "string",
@@ -2403,7 +2415,7 @@
     "api": "glassdoor",
     "path": "/v1/glassdoor/job",
     "title": "Glassdoor: Job Details",
-    "description": "One Glassdoor job listing.\n\nUse for one Glassdoor job listing in full, by job_id from glassdoor_jobs.\n\njob_id is the numeric listing id from a search result.\n\nReturns job: job_id, title, company, location, workplace_type, salary_text, salary{min, max, median, currency, period, source}, job_type, posted_at, valid_through, company_logo, company_url, industry, education, experience_months, skills[], coordinates, direct_apply, url, apply_url, highlights{qualifications[], responsibilities[], benefits[]}, paragraphs[].\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 24–40 s, 70 s limit.",
+    "description": "One Glassdoor job listing.\n\nUse for one Glassdoor job listing in full, by job_id from glassdoor_jobs.\n\njob_id is the numeric listing id from a search result.\n\nReturns job: job_id, title, company, location, workplace_type, salary_text, salary{min, max, median, currency, period, source}, job_type, posted_at, valid_through, company_logo, company_url, industry, education, experience_months, skills[], coordinates, direct_apply, url, apply_url, highlights{qualifications[], responsibilities[], benefits[]}, paragraphs[].\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 24–40 s, 70 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2425,7 +2437,7 @@
     "api": "glassdoor",
     "path": "/v1/glassdoor/companies",
     "title": "Glassdoor: Company Search",
-    "description": "Find a Glassdoor employer by name.\n\nUse to find a company on Glassdoor by name: gives the employer_id and slug that glassdoor_company and glassdoor_salaries take.\n\nReturns employer_id and slug for Company and Salaries. The slug is case-sensitive; take it from here rather than guessing it.\n\nReturns count, total_results (null), results[], next_cursor (null). results[]: position, employer_id, name, slug, logo, rating, reviews_count, salaries_count, jobs_count, url.\n\nCosts $2.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 70 s limit.",
+    "description": "Find a Glassdoor employer by name.\n\nUse to find a company on Glassdoor by name: gives the employer_id and slug that glassdoor_company and glassdoor_salaries take.\n\nReturns employer_id and slug for Company and Salaries. The slug is case-sensitive; take it from here rather than guessing it.\n\nReturns count, total_results (null), results[], next_cursor (null). results[]: position, employer_id, name, slug, logo, rating, reviews_count, salaries_count, jobs_count, url.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–4 s, 70 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2448,7 +2460,7 @@
     "api": "glassdoor",
     "path": "/v1/glassdoor/company",
     "title": "Glassdoor: Company Profiles",
-    "description": "Glassdoor ratings, rating distribution, and newest reviews for one employer.\n\nUse for what employees say about a company on Glassdoor: ratings, CEO approval and the newest reviews (usually 3). Takes a Glassdoor company link, or employer_id and slug from glassdoor_companies.\n\nReads the employer’s public reviews page. latest_reviews holds the newest reviews the page shows (usually 3); older reviews are not returned.\n\nReturns company: employer_id, name, legal_name, slug, logo, website, headquarters, size, industry, sector, description, ratings{overall, career_opportunities, compensation_and_benefits, culture_and_values, diversity_and_inclusion, senior_management, work_life_balance, recommend_to_friend_percent, ceo_approval_percent, business_outlook_percent}, ceo{name, title, photo}, rating_distribution, reviews_count, rated_reviews_count, salaries_count, latest_reviews[{review_id, ...}], url. A wrong employer_id or slug returns 404; a url that is not a Glassdoor company page returns 400.\n\nCosts $4.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 13–36 s, 90 s limit.",
+    "description": "Glassdoor ratings, rating distribution, and newest reviews for one employer.\n\nUse for what employees say about a company on Glassdoor: ratings, CEO approval and the newest reviews (usually 3). Takes a Glassdoor company link, or employer_id and slug from glassdoor_companies.\n\nReads the employer’s public reviews page. latest_reviews holds the newest reviews the page shows (usually 3); older reviews are not returned.\n\nReturns company: employer_id, name, legal_name, slug, logo, website, headquarters, size, industry, sector, description, ratings{overall, career_opportunities, compensation_and_benefits, culture_and_values, diversity_and_inclusion, senior_management, work_life_balance, recommend_to_friend_percent, ceo_approval_percent, business_outlook_percent}, ceo{name, title, photo}, rating_distribution, reviews_count, rated_reviews_count, salaries_count, latest_reviews[{review_id, ...}], url. A wrong employer_id or slug returns 404; a url that is not a Glassdoor company page returns 400.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 13–36 s, 90 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2479,7 +2491,7 @@
     "api": "glassdoor",
     "path": "/v1/glassdoor/salaries",
     "title": "Glassdoor: Salaries",
-    "description": "Pay percentiles by job title at one Glassdoor employer.\n\nUse for what a company pays, by job title (base and total pay percentiles) on Glassdoor. Takes a Glassdoor company link, or employer_id and slug from glassdoor_companies.\n\nBase and total pay P10–P90 for each job title, in Glassdoor’s order (most reported first). 10 titles per page, up to page 20. Figures are Glassdoor’s estimates from reported salaries, for the employer’s home country unless location names one of the states or cities in locations[].\n\nnext_cursor opens the next page, and is null after page 20.\n\nReturns employer{employer_id, name}, location, locations[]{location_id, name, type}, count, total_results (job titles), results[], next_cursor. 10 job titles a page. results[]: position, job_title, job_title_id, salaries_count, currency, period, base_pay{p10, p25, p50, p75, p90}, total_pay{p10, p25, p50, p75, p90}, last_reported_at.\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 13–38 s, 90 s limit.",
+    "description": "Pay percentiles by job title at one Glassdoor employer.\n\nUse for what a company pays, by job title (base and total pay percentiles) on Glassdoor. Takes a Glassdoor company link, or employer_id and slug from glassdoor_companies.\n\nBase and total pay P10–P90 for each job title, in Glassdoor’s order (most reported first). period says what the figures are for: year for most employers, hour where most jobs are paid by the hour. 10 titles per page, up to page 20. Figures are Glassdoor’s estimates from reported salaries, for the employer’s home country unless location names one of the states or cities in locations[].\n\nnext_cursor opens the next page, and is null after page 20.\n\nReturns employer{employer_id, name}, location, locations[]{location_id, name, type}, count, total_results (job titles), results[], next_cursor. 10 job titles a page. results[]: position, job_title, job_title_id, salaries_count, currency, period, base_pay{p10, p25, p50, p75, p90}, total_pay{p10, p25, p50, p75, p90}, last_reported_at.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 13–38 s, 90 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2528,7 +2540,7 @@
     "api": "indeed",
     "path": "/v1/indeed/jobs",
     "title": "Indeed: Jobs",
-    "description": "Indeed job cards for a query.\n\nUse to search Indeed job listings by keyword and location in 15 countries. Gives the job_id indeed_job takes.\n\nq is required. country picks the Indeed site (15 countries; US by default). location maps to Indeed's l parameter. One page per search: narrow with location, job_type, remote, or posted. Job types and posted ages come in the site's own language.\n\nReturns count, total_results, unique_results, results[], next_cursor (always null). results[]: position, job_id, title, company, location, workplace_type, remote, salary_text, salary{min, max, median, currency, period, source}, job_type, posted_age, posted_at, snippet, benefits[], company_rating, company_reviews_count, company_url, easy_apply, urgently_hiring, sponsored, url.\n\nCosts $1.25 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 60 s limit.",
+    "description": "Indeed job cards for a query.\n\nUse to search Indeed job listings by keyword and location in 15 countries. Gives the job_id indeed_job takes.\n\nq is required. country picks the Indeed site (15 countries; US by default). location maps to Indeed's l parameter. One page per search: narrow with location, job_type, remote, or posted. Job types and posted ages come in the site's own language.\n\nReturns count, total_results, unique_results, results[], next_cursor (always null). results[]: position, job_id, title, company, location, workplace_type, remote, salary_text, salary{min, max, median, currency, period, source}, job_type, posted_age, posted_at, snippet, benefits[], company_rating, company_reviews_count, company_url, easy_apply, urgently_hiring, sponsored, url.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2592,7 +2604,7 @@
     "api": "indeed",
     "path": "/v1/indeed/job",
     "title": "Indeed: Job Details",
-    "description": "One Indeed job.\n\nUse for one Indeed job in full (description, salary, company), by job_id from indeed_jobs.\n\njob_id is the job key from a search result. paragraphs holds the description; highlights are filled when it has headings for them. posted_at is the day the job was posted, null when Indeed says only \"30+ days ago\". valid_through is null, and company_logo and direct_apply are null when Indeed does not show them. An expired job returns 404 and is not charged.\n\nReturns job has job_id, title, company, location, workplace_type, remote, salary_text, salary{min, max, median, currency, period, source}, job_type, posted_at, valid_through, company_logo, company_url, benefits[], direct_apply, url, highlights{qualifications[], responsibilities[], benefits[]}, and paragraphs[].\n\nCosts $2.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–2 s, 50 s limit.",
+    "description": "One Indeed job.\n\nUse for one Indeed job in full (description, salary, company), by job_id from indeed_jobs.\n\njob_id is the job key from a search result. paragraphs holds the description; highlights are filled when it has headings for them. posted_at is the day the job was posted, null when Indeed says only \"30+ days ago\". valid_through is null, and company_logo and direct_apply are null when Indeed does not show them. An expired job returns 404 and is not charged.\n\nReturns job has job_id, title, company, location, workplace_type, remote, salary_text, salary{min, max, median, currency, period, source}, job_type, posted_at, valid_through, company_logo, company_url, benefits[], direct_apply, url, highlights{qualifications[], responsibilities[], benefits[]}, and paragraphs[].\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–2 s, 50 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2618,7 +2630,7 @@
     "api": "indeed",
     "path": "/v1/indeed/companies",
     "title": "Indeed: Company Search",
-    "description": "Indeed companies matching a name.\n\nUse to find a company on Indeed by name: gives the company id indeed_company and indeed_reviews take.\n\nq is a company name. Each hit carries the company id the Company and Reviews endpoints take.\n\nReturns count, total_results (always null), results[], next_cursor (always null). results[]: position, company, name, rating, reviews_count, description, logo, url.\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–2 s, 50 s limit.",
+    "description": "Indeed companies matching a name.\n\nUse to find a company on Indeed by name: gives the company id indeed_company and indeed_reviews take.\n\nq is a company name. Each hit carries the company id the Company and Reviews endpoints take.\n\nReturns count, total_results (always null), results[], next_cursor (always null). results[]: position, company, name, rating, reviews_count, description, logo, url.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–2 s, 50 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2641,7 +2653,7 @@
     "api": "indeed",
     "path": "/v1/indeed/company",
     "title": "Indeed: Company Profiles",
-    "description": "One Indeed company profile.\n\nUse for a company's Indeed profile: ratings by category, CEO approval, size, revenue, headquarters and salaries, by company id from indeed_companies or an indeed.com/cmp/ link.\n\ncompany is a company id from Companies, or an indeed.com/cmp/ link such as a job result's company_url.\n\nReturns company has company, name, url, logo, rating, reviews_count, ratings{work_life_balance, compensation_benefits, job_security_advancement, management, culture}, rating_history[]{year, rating}, wellbeing_score, wellbeing[]{category, score}, description, industry, headquarters, founded, employees, revenue, website, ceo{name, approval, photo}, jobs_count, salaries[]{category, title, salary_text, salary, period, reports}, locations[]{name, rating}, faqs[]{question, answer}, and similar_companies[]{company, name, rating, reviews_count, url}.\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–2 s, 50 s limit.",
+    "description": "One Indeed company profile.\n\nUse for a company's Indeed profile: ratings by category, CEO approval, size, revenue, headquarters and salaries, by company id from indeed_companies or an indeed.com/cmp/ link.\n\ncompany is a company id from Companies, or an indeed.com/cmp/ link such as a job result's company_url.\n\nReturns company has company, name, url, logo, rating, reviews_count, ratings{work_life_balance, compensation_benefits, job_security_advancement, management, culture}, rating_history[]{year, rating}, wellbeing_score, wellbeing[]{category, score}, description, industry, headquarters, founded, employees, revenue, website, ceo{name, approval, photo}, jobs_count, salaries[]{category, title, salary_text, salary, period, reports}, locations[]{name, rating}, faqs[]{question, answer}, and similar_companies[]{company, name, rating, reviews_count, url}.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–2 s, 50 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2664,7 +2676,7 @@
     "api": "indeed",
     "path": "/v1/indeed/reviews",
     "title": "Indeed: Company Reviews",
-    "description": "A company's Indeed reviews, 20 a page.\n\nUse for employee reviews of a company on Indeed, 20 a page, by company id from indeed_companies or an indeed.com/cmp/ link.\n\ncompany is a company id or an indeed.com/cmp/ link. Reviews come from every country, newest first unless sort_by says otherwise.\n\nReturns company{company, name, rating, reviews_count, url}, count, total_results, results[], next_cursor. results[]: position, review_id, title, text, pros, cons, rating, ratings{work_life_balance, compensation_benefits, job_security_advancement, management, culture}, job_title, location, country, current_employee, date, helpful_count, unhelpful_count, url.\n\nCosts $0.75 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–2 s, 50 s limit.",
+    "description": "A company's Indeed reviews, 20 a page.\n\nUse for employee reviews of a company on Indeed, 20 a page, by company id from indeed_companies or an indeed.com/cmp/ link.\n\ncompany is a company id or an indeed.com/cmp/ link. Reviews come from every country, newest first unless sort_by says otherwise.\n\nReturns company{company, name, rating, reviews_count, url}, count, total_results, results[], next_cursor. results[]: position, review_id, title, text, pros, cons, rating, ratings{work_life_balance, compensation_benefits, job_security_advancement, management, culture}, job_title, location, country, current_employee, date, helpful_count, unhelpful_count, url.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–2 s, 50 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2708,7 +2720,7 @@
     "api": "google-news",
     "path": "/v1/google-news",
     "title": "Google News: Articles",
-    "description": "Live headlines from news.google.com.\n\nUse for news headlines from many publishers: keyword search with a time window, top stories, topics, or one publication. For full article text from Reuters, AP or Bloomberg, use their article tools.\n\nA listing is one page. Keyword search reads up to 10 pages of about 10 results: next_cursor, sent back as cursor, opens the next one. Results carry the publisher url and google_url.\n\nWith q: Google Search's News tab. Otherwise news.google.com, in order story_token, publication_token, topic_token, location, topic, else /home.\n\nReturns title, sections[], related_topics[], results[] with position, title, url, google_url, source {name, domain, icon, publication_token}, published_at, image_url, authors, story, related[]. next_cursor is the next search page, else null. Search results carry the story title, and the publisher icon once the link resolves, but no image, authors, or tokens: Google's News tab does not print them.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 4–19 s, 60 s limit.",
+    "description": "Live headlines from news.google.com.\n\nUse for news headlines from many publishers: keyword search with a time window, top stories, topics, or one publication. For full article text from Reuters, AP or Bloomberg, use their article tools.\n\nA listing is one page. Keyword search reads up to 10 pages of about 10 results: next_cursor, sent back as cursor, opens the next one. Results carry the publisher url and google_url.\n\nWith q: Google Search's News tab. Otherwise news.google.com, in order story_token, publication_token, topic_token, location, topic, else /home.\n\nReturns title, sections[], related_topics[], results[] with position, title, url, google_url, source {name, domain, icon, publication_token}, published_at, image_url, authors, story, related[]. next_cursor is the next search page, else null. Search results carry the story title, and the publisher icon once the link resolves, but no image, authors, or tokens: Google's News tab does not print them.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 4–19 s, 60 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2793,7 +2805,7 @@
     "api": "trustpilot",
     "path": "/v1/trustpilot/reviews",
     "title": "Trustpilot: Reviews",
-    "description": "Public Trustpilot profile and one page of reviews for a domain.\n\nUse for what customers say about a business on Trustpilot: its TrustScore and reviews, by website domain, filterable by stars, date and language.\n\nPublic Trustpilot profile only. Anonymous listings stop at page 10. next_cursor, sent back as cursor, opens the next page.\n\nAnonymous review lists stop at page 10. Pass language=all for every language Trustpilot lists.\n\nReturns business (trust score, rating distribution, claim, contact, reply_behavior), languages[], ai_summary, similar_businesses[], then count, total_results, results[] of reviews {review_id, title, body, rating, author, country, published_at, date_of_experience, url, language, updated_at, likes_count, is_pending, is_merged, verification {is_verified, level, source, verification_source}, reviewer {reviewer_id, name, country, reviews_count, company_reviews_count, image_url, is_verified, profile_url}, reply {text, published_at, updated_at}}, and next_cursor.\n\nCosts $2.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 7–30 s, 45 s limit.",
+    "description": "Public Trustpilot profile and one page of reviews for a domain.\n\nUse for what customers say about a business on Trustpilot: its TrustScore and reviews, by website domain, filterable by stars, date and language.\n\nPublic Trustpilot profile only. Anonymous listings stop at page 10. next_cursor, sent back as cursor, opens the next page.\n\nAnonymous review lists stop at page 10. Pass language=all for every language Trustpilot lists.\n\nReturns business (trust score, rating distribution, claim, contact, reply_behavior), languages[], ai_summary, similar_businesses[], then count, total_results, results[] of reviews {review_id, title, body, rating, author, country, published_at, date_of_experience, url, language, updated_at, likes_count, is_pending, is_merged, verification {is_verified, level, source, verification_source}, reviewer {reviewer_id, name, country, reviews_count, company_reviews_count, image_url, is_verified, profile_url}, reply {text, published_at, updated_at}}, and next_cursor.\n\nCosts $0.50 per 1,000 requests, from the prepaid balance; errors are free. Takes 7–30 s, 45 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3019,7 +3031,7 @@
     "api": "reuters",
     "path": "/v1/reuters/search",
     "title": "Reuters: Headlines",
-    "description": "One reuters.com section or author listing.\n\nUse for the latest Reuters headlines in a section (world, business, markets) or by an author. Gives the article url reuters_article takes.\n\nsection is a path such as world or business/finance. author is a reuters.com/authors/ slug. Send one, not both. A listing is one page, so there is no page or cursor.\n\nReturns listing {title, url}, then results[]: position, article_id, title, url, summary, published_at, updated_at, section, kicker, authors[{name, url}], image, content_type, premium. total_results on author pages; next_cursor is always null.\n\nCosts $2.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–2 s, 50 s limit.",
+    "description": "One reuters.com section or author listing.\n\nUse for the latest Reuters headlines in a section (world, business, markets) or by an author. Gives the article url reuters_article takes.\n\nsection is a path such as world or business/finance. author is a reuters.com/authors/ slug. Send one, not both. A listing is one page, so there is no page or cursor.\n\nReturns listing {title, url}, then results[]: position, article_id, title, url, summary, published_at, updated_at, section, kicker, authors[{name, url}], image, content_type, premium. total_results on author pages; next_cursor is always null.\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–2 s, 50 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3043,7 +3055,7 @@
     "api": "reuters",
     "path": "/v1/reuters/article",
     "title": "Reuters: Articles",
-    "description": "One Reuters article.\n\nUse for the full text of a Reuters article, by its reuters.com link.\n\nurl must be a reuters.com story link, usually taken from a listing.\n\nRead article.paragraphs, access, tags, and image.\n\nReturns article: article_id, title, description, url, language, authors[{name, url}], published_at, updated_at, section, subsection, tags[], image, highlights[], paragraphs[], words_count, reading_time_minutes, access, body_truncated, related[].\n\nCosts $2.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 50 s limit.",
+    "description": "One Reuters article.\n\nUse for the full text of a Reuters article, by its reuters.com link.\n\nurl must be a reuters.com story link, usually taken from a listing.\n\nRead article.paragraphs, access, tags, and image.\n\nReturns article: article_id, title, description, url, language, authors[{name, url}], published_at, updated_at, section, subsection, tags[], image, highlights[], paragraphs[], words_count, reading_time_minutes, access, body_truncated, related[].\n\nCosts $1.00 per 1,000 requests, from the prepaid balance; errors are free. Takes 1–3 s, 50 s limit.",
     "inputSchema": {
       "type": "object",
       "properties": {

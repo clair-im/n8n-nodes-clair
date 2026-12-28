@@ -461,7 +461,7 @@ export const amazonDescription: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate.",
+					'Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for <code>nl</code> and <code>be</code>, where it returns 400.',
 				routing: {
 					send: {
 						type: 'query',
@@ -538,7 +538,7 @@ export const amazonDescription: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate.",
+					'Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for <code>nl</code> and <code>be</code>, where it returns 400.',
 				routing: {
 					send: {
 						type: 'query',
@@ -601,7 +601,7 @@ export const amazonDescription: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate.",
+					'Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for <code>nl</code> and <code>be</code>, where it returns 400.',
 				routing: {
 					send: {
 						type: 'query',
@@ -678,7 +678,7 @@ export const amazonDescription: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate.",
+					'Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for <code>nl</code> and <code>be</code>, where it returns 400.',
 				routing: {
 					send: {
 						type: 'query',
@@ -755,7 +755,7 @@ export const amazonDescription: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate.",
+					'Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for <code>nl</code> and <code>be</code>, where it returns 400.',
 				routing: {
 					send: {
 						type: 'query',
@@ -833,7 +833,7 @@ export const amazonDescription: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					"Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. A call with it is billed at the endpoint's delivery-postcode rate.",
+					'Delivery postal code in that country, e.g. <code>10001</code>. Prices, stock, delivery dates, and the buy-box seller follow it. Not supported for <code>nl</code> and <code>be</code>, where it returns 400.',
 				routing: {
 					send: {
 						type: 'query',
@@ -940,8 +940,7 @@ export const amazonDescription: INodeProperties[] = [
 				name: 'zipCode',
 				type: 'string',
 				default: '',
-				description:
-					'Accepted and ignored: best-seller lists are read without a delivery postcode, at the usual rate',
+				description: 'Accepted and ignored: best-seller lists are read without a delivery postcode',
 				routing: {
 					send: {
 						type: 'query',
@@ -1023,8 +1022,7 @@ export const amazonDescription: INodeProperties[] = [
 				name: 'zipCode',
 				type: 'string',
 				default: '',
-				description:
-					'Accepted and ignored: best-seller lists are read without a delivery postcode, at the usual rate',
+				description: 'Accepted and ignored: best-seller lists are read without a delivery postcode',
 				routing: {
 					send: {
 						type: 'query',

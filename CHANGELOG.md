@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+- Google Maps: Search returns 20 places a page. New Page and Cursor fields open
+  the next pages, and Places goes up to 20. A workflow that asks for more than
+  20 gets a 400 error from the API: set Places to 20 or less and use Page or
+  Cursor for the rest.
+- Amazon: ZIP Code costs nothing extra. It isn't supported for the Netherlands
+  and Belgium, where the API returns a 400 error.
+- Glassdoor: Location says which places it takes.
+
 ## 0.2.0
 
 - Removed four operations whose endpoints Clair has retired: Instagram's Get

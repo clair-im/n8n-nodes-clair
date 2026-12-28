@@ -56,7 +56,7 @@ export const googleMapsDescription: INodeProperties[] = [
 				value: 'searchArea',
 				action: 'Search area',
 				description:
-					'Every place for a Maps query in a square around a point, past the 120 one search lists',
+					'Every place for a Maps query in a square around a point, past what one search lists',
 				routing: {
 					request: {
 						method: 'GET',
@@ -149,6 +149,20 @@ export const googleMapsDescription: INodeProperties[] = [
 				},
 			},
 			{
+				displayName: 'Cursor',
+				name: 'cursor',
+				type: 'string',
+				default: '',
+				description:
+					'<code>next_cursor</code> from the previous response. Send it with the same other parameters.',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'cursor',
+					},
+				},
+			},
+			{
 				displayName: 'Latitude',
 				name: 'latitude',
 				type: 'number',
@@ -185,16 +199,34 @@ export const googleMapsDescription: INodeProperties[] = [
 				},
 			},
 			{
+				displayName: 'Page',
+				name: 'page',
+				type: 'number',
+				typeOptions: {
+					minValue: 1,
+					maxValue: 15,
+				},
+				default: 1,
+				description:
+					'Page to open, 1 to 15. Default 1. Send <code>page</code> or <code>cursor</code>, not both.',
+				routing: {
+					send: {
+						type: 'query',
+						property: 'page',
+					},
+				},
+			},
+			{
 				displayName: 'Places',
 				name: 'places',
 				type: 'number',
 				typeOptions: {
 					minValue: 1,
-					maxValue: 120,
+					maxValue: 20,
 				},
 				default: 1,
 				description:
-					'How many places to load, 1 to 120, and the most returned. Fewer come back when Google ends the list sooner. Default 20.',
+					"How many of the page's places to return, 1 to 20. Default 20. The price is the same, and next_cursor still opens the next page of 20.",
 				routing: {
 					send: {
 						type: 'query',
