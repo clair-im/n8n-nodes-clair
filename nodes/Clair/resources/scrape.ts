@@ -83,7 +83,7 @@ export const scrapeDescription: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Load the page from an IP in this country, a two-letter code such as <code>de</code>. Same price. Left out, the page is loaded from the United States.',
+					"Load the page from an IP in this country, a two-letter code such as <code>de</code>. Same price. Left out, the page is loaded from the United States, or from the site's own country when it refuses visitors from there.",
 				routing: {
 					send: {
 						type: 'query',

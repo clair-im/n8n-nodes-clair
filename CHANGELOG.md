@@ -9,6 +9,8 @@
 - Amazon: ZIP Code costs nothing extra. It isn't supported for the Netherlands
   and Belgium, where the API returns a 400 error.
 - Glassdoor: Location says which places it takes.
+- Web Scraper: Country says where a page is loaded from when it is left out.
+- README: how to install the node now that n8n has verified it.
 
 ## 0.2.0
 

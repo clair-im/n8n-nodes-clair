@@ -17,12 +17,21 @@ into a workflow, or give it to an AI Agent as a tool.
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/)
-in the n8n community nodes documentation, and install `n8n-nodes-clair`.
+n8n has verified this node, so it installs from the editor, on n8n Cloud and on
+a self-hosted n8n. An owner or admin of the instance does it once, for everyone:
 
-On n8n 3 or later, first set the environment variable
-`N8N_UNVERIFIED_PACKAGES_ENABLED=true` and restart n8n. Without it, n8n offers
-only the community nodes it has verified, and this one is not verified yet.
+1. In a workflow, open the nodes panel (**+**, or press `n`) and search for
+   **Clair**.
+2. Under **More from the community**, select **Clair**, then **Install**.
+
+If it is not there, verified community nodes may be turned off: on n8n Cloud, an
+owner turns them on in the instance settings of the Cloud console.
+
+n8n installs the version it has verified, which can be older than the latest on
+npm. For the latest on a self-hosted n8n, install `n8n-nodes-clair` under
+**Settings → Community nodes**. n8n 3 or later needs the environment variable
+`N8N_UNVERIFIED_PACKAGES_ENABLED=true` for that, which allows every unverified
+node. See [n8n's installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
 
 ## Credentials
 
